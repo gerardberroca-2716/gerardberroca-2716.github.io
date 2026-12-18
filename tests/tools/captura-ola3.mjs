@@ -5,7 +5,7 @@ const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
 const errs = []; const tiles = { ok: 0, bad: 0 };
 p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
-p.on("response", (r) => { if (r.url().includes("/tiles/")) { r.status() < 400 ? tiles.ok++ : tiles.bad++; } });
+p.on("response", (r) => { if (r.url().includes("/tiles/")) { if (r.status() < 400) tiles.ok++; else tiles.bad++; } });
 await p.goto(url, { waitUntil: "load", timeout: 60000 });
 await p.waitForTimeout(4000);
 console.log(JSON.stringify({ tiles, errs: errs.slice(0, 5), zoom: await p.evaluate(() => document.querySelector(".leaflet-tile-pane") ? "ok" : "no") }));
