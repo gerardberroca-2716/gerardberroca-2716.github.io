@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+android/
+ios/
+capacitor.config.ts.bak
+tools/respuestas/
+tools/*.log
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+test-results/
+playwright-report/
+.cache/

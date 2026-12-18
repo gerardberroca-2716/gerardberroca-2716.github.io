@@ -1,0 +1,12 @@
+{
+  "app": "gtall6",
+  "version": 1,
+  "exportado": "2026-12-18T05:39:57.308Z",
+  "puntos": {
+    "atm-001": {
+      "e": true,
+      "f": true,
+      "n": "nota QA T08: revisar en la próxima sesión ✓"
+    }
+  }
+}
