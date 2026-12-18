@@ -1,0 +1,13 @@
+import { chromium } from "@playwright/test";
+const url = process.argv[2] || "http://127.0.0.1:3100/mapa/";
+const out = process.argv[3] || "evidencia/ola3-mapa.png";
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
+const errs = []; const tiles = { ok: 0, bad: 0 };
+p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+p.on("response", (r) => { if (r.url().includes("/tiles/")) { r.status() < 400 ? tiles.ok++ : tiles.bad++; } });
+await p.goto(url, { waitUntil: "load", timeout: 60000 });
+await p.waitForTimeout(4000);
+console.log(JSON.stringify({ tiles, errs: errs.slice(0, 5), zoom: await p.evaluate(() => document.querySelector(".leaflet-tile-pane") ? "ok" : "no") }));
+await p.screenshot({ path: out });
+await b.close();

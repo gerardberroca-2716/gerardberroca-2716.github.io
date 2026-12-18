@@ -1,0 +1,3 @@
+Iconos de categoría descargados de https://gta6.fbritoferreira.com/icons/<kind>.svg
+(proyecto Open GTA 6 Map). Iconos base: lucide-static v1.77.0 — ISC License — https://lucide.dev
+Copia local para uso offline. No se modifican.

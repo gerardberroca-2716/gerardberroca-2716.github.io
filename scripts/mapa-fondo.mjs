@@ -21,10 +21,10 @@ const html = `<!doctype html><html><body style="margin:0;background:#081d36">
 <script>
 const base = ${JSON.stringify(base)};
 const S = ${S};
-const py = (y) => (1024 - y) * S;
+const py = (y) => (y + 1024) * S; // latitud gtadb (-1024..0) → píxel
 const c = document.getElementById("c");
 const g = c.getContext("2d");
-g.fillStyle = "#081d36"; g.fillRect(0, 0, c.width, c.height);
+g.fillStyle = "#2f90b0"; g.fillRect(0, 0, c.width, c.height);
 
 function poligonos(polys, color, opacidad = 1) {
   g.fillStyle = color; g.globalAlpha = opacidad;

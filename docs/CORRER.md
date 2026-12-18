@@ -13,6 +13,9 @@ Todo desde `C:\HelixCore\projects\equipo\gta6` (bash de Git en Windows).
 | Build estático → `out/` | `pnpm build` |
 | Servir `out/` | `node scripts/servir.mjs 3100` (o `pnpm start` tras build) |
 | Regenerar datos del mapa | `node scripts/preparar-datos.mjs` y luego `node scripts/mapa-fondo.mjs` |
+| Teselas del mapa (obligatorio para el build, ~45 MB, no versionadas) | `node scripts/bajar-teselas.mjs` → `public/tiles/leonida/{0..5}/…` |
+| Iconos de categorías (56 SVG) | `node scripts/descargar-iconos.mjs` → `public/iconos/tipos/` |
+| Vista previa del hero | `node tests/tools/hero-mapa.mjs` (servidor local en 3100) |
 | Validar datos | `pnpm datos:validar` |
 | Tests unitarios (vitest) | `pnpm test` |
 | Tests E2E (Playwright, escritorio + móvil 375×812) | `pnpm test:e2e` |

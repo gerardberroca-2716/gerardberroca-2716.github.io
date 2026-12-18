@@ -12,3 +12,6 @@ tsconfig.tsbuildinfo
 test-results/
 playwright-report/
 .cache/
+
+# teselas gtadb (45 MB, se bajan con scripts/bajar-teselas.mjs)
+public/tiles/

@@ -13,6 +13,8 @@ const OUT_PUNTOS = path.join(OUT_DATOS, "puntos");
 const OUT_GEO = path.join(ROOT, "public", "geo");
 
 const r1 = (n) => Math.round(n * 10) / 10;
+/** Latitud Leaflet CRS.Simple de gtadb.org: (gy - 16384)/32 ∈ [-1024, 0]. y original 0..1024 (sur→norte). */
+const alt = (y) => r1(y - 1024);
 
 async function bajar(rel) {
   const local = path.join(CACHE, rel.replaceAll("/", "_"));
@@ -76,10 +78,10 @@ async function main() {
     const fuentes = Array.isArray(p.source_urls)
       ? p.source_urls.filter((u) => typeof u === "string" && u.startsWith("https://"))
       : [];
-    const fila = [p.id, r1(p.x), r1(1024 - p.y), nombre, tipo, desc, area, p.confidence === "community" ? 1 : 0, p.edition || "", shot, fuentes];
+    const fila = [p.id, r1(p.x), alt(p.y), nombre, tipo, desc, area, p.confidence === "community" ? 1 : 0, p.edition || "", shot, fuentes];
     if (!porKind.has(p.kind)) porKind.set(p.kind, []);
     porKind.get(p.kind).push(fila);
-    busqueda.push([p.id, p.kind, r1(p.x), r1(1024 - p.y), nombre, area]);
+    busqueda.push([p.id, p.kind, r1(p.x), alt(p.y), nombre, area]);
     totales.set(p.kind, (totales.get(p.kind) || 0) + 1);
   }
 
@@ -96,10 +98,10 @@ async function main() {
     const area = p.area || "";
     const id = `real-${p.id}`;
     filasReales.push([
-      id, r1(p.x), r1(1024 - p.y), nombre, tipo, partes.join(" "), area,
+      id, r1(p.x), alt(p.y), nombre, tipo, partes.join(" "), area,
       p.confidence === "community" ? 1 : 0, "", "", [],
     ]);
-    busqueda.push([id, "reales", r1(p.x), r1(1024 - p.y), nombre, area]);
+    busqueda.push([id, "reales", r1(p.x), alt(p.y), nombre, area]);
   }
   porKind.set("reales", filasReales);
   totales.set("reales", filasReales.length);
@@ -128,7 +130,7 @@ async function main() {
   escribir(path.join(OUT_DATOS, "busqueda.json"), busqueda);
 
   // ---------- mapa base ----------
-  const flip = (c) => [r1(c[0]), r1(1024 - c[1])];
+  const flip = (c) => [r1(c[0]), alt(c[1])];
   const flipRing = (ring) => ring.map(flip);
   const tierra = land.map((poly) => poly.map(flipRing));
   const capas = {};
@@ -141,16 +143,16 @@ async function main() {
     .filter((f) => f.properties?.kind === "highway" || f.properties?.kind === "main")
     .map((f) => [f.properties.kind, f.geometry.coordinates.map(flip)]);
   const trenes = rails.features.map((f) => f.geometry.coordinates.map(flip));
-  const dist = distritos.map((d) => ({ nombre: l10n.names[d.name] || d.name, x: r1(d.x), y: r1(1024 - d.y), anillos: d.rings.map(flipRing) }));
+  const dist = distritos.map((d) => ({ nombre: l10n.names[d.name] || d.name, x: r1(d.x), y: alt(d.y), anillos: d.rings.map(flipRing) }));
   const etiquetas = labels.map((l) => ({
     nombre: l10n.names[l.name] || l.name,
     x: r1(l.x),
-    y: r1(1024 - l.y),
+    y: alt(l.y),
     ...(l.name === "Vice City" ? { principal: true } : {}),
   }));
-  let vista = [0, 0, 1024, 1024];
+  let vista = [0, -1024, 1024, 0];
   {
-    let x0 = 1024, y0 = 1024, x1 = 0, y1 = 0;
+    let x0 = 1024, y0 = 1024, x1 = 0, y1 = -1024;
     for (const poly of tierra) for (const ring of poly) for (const [x, y] of ring) {
       if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
     }
@@ -166,7 +168,7 @@ async function main() {
     trenes,
     distritos: dist,
     etiquetas,
-    rutas: routes.map((r) => ({ ref: r.ref, tipo: r.kind, x: r1(r.x), y: r1(1024 - r.y) })),
+    rutas: routes.map((r) => ({ ref: r.ref, tipo: r.kind, x: r1(r.x), y: alt(r.y) })),
   });
 
   console.log(JSON.stringify({

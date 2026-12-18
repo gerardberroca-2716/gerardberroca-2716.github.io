@@ -357,7 +357,7 @@ export default function MapaInterno() {
     const mapa = L.map(contenedor, {
       crs: L.CRS.Simple,
       minZoom: -1.25,
-      maxZoom: 2.5,
+      maxZoom: 5.5,
       zoomSnap: 0.1,
       zoomDelta: 0.5,
       wheelPxPerZoomLevel: 90,
@@ -369,16 +369,15 @@ export default function MapaInterno() {
     mapaRef.current = mapa;
     mapa.attributionControl.setPrefix(false);
     mapa.attributionControl.addAttribution(
-      'Datos y mapa base: <a href="https://gta6.fbritoferreira.com/" rel="noopener noreferrer" target="_blank">Open GTA 6 Map</a> · CC BY 4.0',
+      'Puntos: <a href="https://gta6.fbritoferreira.com/" rel="noopener noreferrer" target="_blank">Open GTA 6 Map</a> · CC BY 4.0',
     );
     mapa.setMaxBounds([
-      [-160, -160],
-      [1184, 1184],
+      [-1184, -160],
+      [160, 1184],
     ]);
 
     for (const [nombre, z] of [
-      ["fondo", 320],
-      ["vias", 350],
+      ["fondo", 150],
       ["etiquetas", 380],
       ["puntos", 450],
       ["cluster", 460],
@@ -404,7 +403,7 @@ export default function MapaInterno() {
       maxClusterRadius: (zoom) => (zoom < 0.5 ? 50 : zoom < 1.5 ? 44 : 36),
       iconCreateFunction: (c) => {
         const n = c.getChildCount();
-        const tam = Math.round(Math.min(48, Math.max(30, 24 + Math.sqrt(n) * 1.5)));
+        const tam = Math.round(Math.min(40, Math.max(26, 20 + Math.sqrt(n) * 1.2)));
         return new L.DivIcon({
           html: `<span>${fmt(n)}</span>`,
           className: "cluster-icono",
@@ -415,7 +414,7 @@ export default function MapaInterno() {
     mapa.addLayer(cluster as unknown as L.Layer);
     clusterRef.current = cluster;
 
-    let vistaActual: [number, number, number, number] = [211, 263, 590, 809];
+    let vistaActual: [number, number, number, number] = [211, -761, 590, -215];
     const ajustarVista = (vista?: [number, number, number, number]) => {
       mapa.invalidateSize();
       if (vista) vistaActual = vista;
@@ -456,8 +455,14 @@ export default function MapaInterno() {
           if (Array.isArray(geo.vista) && geo.vista.length === 4) ajustarVista(geo.vista);
         }
 
-        // categorías destacadas activas por defecto
-        const iniciales = ind.tipos.filter((t) => t.destacado && t.total > 0).map((t) => t.id);
+        // categorías activas al abrir: ?cat=<id> deja solo esa; si no, las destacadas
+        const params = new URLSearchParams(window.location.search);
+        const catPedida = params.get("cat");
+        const catValida =
+          catPedida && ind.tipos.some((t) => t.id === catPedida && t.total > 0) ? catPedida : null;
+        const iniciales = catValida
+          ? [catValida]
+          : ind.tipos.filter((t) => t.destacado && t.total > 0).map((t) => t.id);
         const s = new Set(iniciales);
         activosRef.current = s;
         setActivos(s);
@@ -727,7 +732,7 @@ export default function MapaInterno() {
                 </button>
                 <div className="ficha-top">
                   <span className="ficha-tipo" style={{ borderColor: tipoSel.color, color: "#fff" }}>
-                    <span aria-hidden="true">{tipoSel.icono}</span> {tipoSel.nombre}
+                    <IconoTipo id={tipoSel.id} color={tipoSel.color} tam={14} /> {tipoSel.nombre}
                   </span>
                   {punto[8] && <span className="chip">Edición {punto[8]}</span>}
                 </div>
@@ -883,7 +888,7 @@ export default function MapaInterno() {
                               title={on ? "Dejar solo esta categoría" : "Mostrar esta categoría"}
                             >
                               <span className="kind-punto" style={{ color: t.color }} aria-hidden="true">
-                                {t.icono}
+                                <IconoTipo id={t.id} tam={18} />
                               </span>
                               <span className="kind-nombre">{t.nombre}</span>
                               <span className="kind-cuenta">{fmt(t.total)}</span>
@@ -981,12 +986,30 @@ function contarEncontradosMemo(puntos: Record<string, { e?: boolean; f?: boolean
   return n;
 }
 
-/** Dibuja el mapa base: una sola imagen rasterizada (public/geo/fondo.webp) + rótulos. */
+/** Dibuja el mapa base: teselas reales de gtadb (z0–z5, CC BY 4.0) sobre un fondo propio de respaldo + rótulos. */
 function dibujarBase(mapa: L.Map, etiquetas: EtiquetaGeo[]) {
+  // Respaldo offline/propio debajo de las teselas (si una tesela no carga, se ve este fondo).
   L.imageOverlay("/geo/fondo.webp", [
-    [0, 0],
-    [1024, 1024],
+    [-1024, 0],
+    [0, 1024],
   ], { pane: "fondo", interactive: false, alt: "Mapa de Leónida" }).addTo(mapa);
+
+  // Teselas gtadb.org: maps/tiles/6/day/{z}/{z},{y},{x}.jpg; a zoom Z el mundo mide 1024·2^Z px (4 teselas por eje en Z=0).
+  L.tileLayer("/tiles/leonida/{z}/{z},{y},{x}.jpg", {
+    tileSize: 256,
+    minZoom: -1.25,
+    maxZoom: 5.5,
+    minNativeZoom: 0,
+    maxNativeZoom: 5,
+    bounds: [
+      [-1024, 0],
+      [0, 1024],
+    ],
+    noWrap: true,
+    keepBuffer: 2,
+    attribution:
+      'Teselas: <a href="https://map.gtadb.org" rel="noopener noreferrer" target="_blank">gtadb.org</a> y colaboradores · CC BY 4.0',
+  }).addTo(mapa);
 
   for (const e of etiquetas) {
     L.marker([e.y, e.x], {
@@ -1001,6 +1024,23 @@ function dibujarBase(mapa: L.Map, etiquetas: EtiquetaGeo[]) {
       }),
     }).addTo(mapa);
   }
+}
+
+function IconoTipo({ id, color, tam }: { id: string; color?: string; tam?: number }) {
+  const url = `url(/iconos/tipos/${id}.svg)`;
+  return (
+    <span
+      className="icono-tipo"
+      aria-hidden="true"
+      style={{
+        width: tam ?? 16,
+        height: tam ?? 16,
+        ...(color ? { color } : {}),
+        WebkitMaskImage: url,
+        maskImage: url,
+      }}
+    />
+  );
 }
 
 function escapeHtml(texto: string): string {

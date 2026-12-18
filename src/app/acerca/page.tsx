@@ -32,19 +32,37 @@ export default function PaginaAcerca() {
             verificado en partida se marca como dato comunitario.
           </li>
         </ul>
-        <h2>Mapa y datos</h2>
+        <h2>Mapa, datos e iconos</h2>
         <p>
-          El mapa base (tierra, costas, calles, distritos, rótulos) y los puntos salen del proyecto abierto{" "}
+          <strong>Teselas del mapa base</strong> (estilo de día, zooms 0–5): de{" "}
+          <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">gtadb.org</a> y sus colaboradores
+          (copia local, sin enlace directo), publicadas bajo{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+            CC BY 4.0
+          </a>
+          .
+        </p>
+        <p>
+          <strong>Puntos del mapa</strong> (10.324, en español): del proyecto abierto{" "}
           <a href="https://gta6.fbritoferreira.com/" target="_blank" rel="noopener noreferrer">
             Open GTA 6 Map
           </a>{" "}
           de fbritoferreira (<a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener noreferrer">repositorio</a>),
-          publicado bajo licencia{" "}
+          bajo licencia{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
             CC BY 4.0
           </a>
-          . Lo adaptamos: tradujimos textos al español, redondeamos coordenadas y compactamos los archivos. Nuestro
-          código es propio.
+          . Lo adaptamos: tradujimos textos al español, redondeamos coordenadas y compactamos los archivos.
+        </p>
+        <p>
+          <strong>Iconos de categoría:</strong>{" "}
+          <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a> (licencia ISC), tomados
+          del mismo proyecto abierto y copiados para uso sin conexión.
+        </p>
+        <p>
+          <strong>Imágenes del juego:</strong> ahora mismo no mostramos capturas del juego. Las que ofrece el
+          proyecto citado quedan fuera de su CC BY 4.0 y no las enlazamos; cuando haya imágenes propias o fuentes
+          con licencia clara, se añadirán con su crédito.
         </p>
         <h2>Guías e historia</h2>
         <p>

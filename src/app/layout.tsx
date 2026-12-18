@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RegistroSW } from "@/components/RegistroSW";
 
 const SITIO = "https://gtall6.com"; // dominio provisional; cambiar cuando Duvan lo confirme
+
+const fuenteCuerpo = Inter({ subsets: ["latin"], variable: "--fuente-cuerpo", display: "swap" });
+const fuenteTitulo = Space_Grotesk({ subsets: ["latin"], variable: "--fuente-titulo", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO),
@@ -43,7 +47,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${fuenteCuerpo.variable} ${fuenteTitulo.variable}`}>
       <body>
         <a className="solo-lectores" href="#contenido">
           Saltar al contenido

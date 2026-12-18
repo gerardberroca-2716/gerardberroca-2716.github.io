@@ -10,6 +10,7 @@ const SHELL = [
   "/manifest.webmanifest",
   "/datos/indice.json",
   "/datos/busqueda.json",
+  "/img/hero-mapa.webp",
   "/geo/fondo.webp",
   "/geo/etiquetas.json",
   "/iconos/icono-192.png",

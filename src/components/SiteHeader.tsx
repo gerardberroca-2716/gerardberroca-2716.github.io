@@ -16,7 +16,7 @@ export function SiteHeader() {
     <header className="header">
       <div className="contenedor header-inner">
         <Link prefetch={false} href="/" className="logo" aria-label="GTAll6, inicio">
-          GTAll6 <span>mapa · guías · historia</span>
+          GTA<em>all</em>6 <span>mapa · guías · historia</span>
         </Link>
         <nav className="nav" aria-label="Principal">
           {ENLACES.map((e) => {

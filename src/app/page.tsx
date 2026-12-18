@@ -22,11 +22,16 @@ export default function Home() {
   const historia = leerPiezas("historia");
   const destacadas = guias.filter((g) => g.meta.destacada).slice(0, 2);
   const guiasHome = (destacadas.length ? destacadas : guias).slice(0, 3);
+  const categorias = [...(indice?.tipos ?? [])]
+    .filter((t) => t.total > 0)
+    .sort((a, b) => b.total - a.total)
+    .slice(0, 12);
 
   return (
     <main>
       <section className="hero">
-        <div className="contenedor">
+        <div className="contenedor hero-inner">
+          <div className="hero-texto">
           <span className="hero-etiqueta">Leonida te espera · GTA VI en PS5 y Xbox</span>
           <h1>El mapa de GTA 6 en español, abierto y sin registro.</h1>
           <p className="hero-sub">
@@ -52,6 +57,52 @@ export default function Home() {
             </span>
             <span className="chip">Progreso local, sin login</span>
             <span className="chip">Instalable como app (PWA)</span>
+          </div>
+          </div>
+          <figure className="hero-visual">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/img/hero-mapa.webp"
+              alt="Vista del mapa interactivo de Leónida con sus categorías activas"
+              width={1440}
+              height={700}
+            />
+            <figcaption>Mapa interactivo · {total.toLocaleString("es")} puntos</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="seccion" aria-labelledby="titulo-como">
+        <div className="contenedor">
+          <div className="pieza-fila" style={{ marginBottom: "1.2rem" }}>
+            <h2 className="seccion-titulo" id="titulo-categorias" style={{ margin: 0 }}>
+              Explora por categorías
+            </h2>
+            <Link prefetch={false} href="/mapa/" className="chip chip-rosa">
+              Abrir el mapa →
+            </Link>
+          </div>
+          <div className="cat-rejilla">
+            {categorias.map((t) => (
+              <Link prefetch={false} key={t.id} href={`/mapa/?cat=${encodeURIComponent(t.id)}`} className="cat-tarjeta">
+                <span className="cat-icono" style={{ "--c": t.color } as React.CSSProperties} aria-hidden="true">
+                  <span
+                    className="icono-tipo"
+                    style={{
+                      width: 20,
+                      height: 20,
+                      backgroundColor: t.color,
+                      WebkitMaskImage: `url(/iconos/tipos/${t.id}.svg)`,
+                      maskImage: `url(/iconos/tipos/${t.id}.svg)`,
+                    }}
+                  />
+                </span>
+                <span className="cat-texto">
+                  <span className="cat-nombre">{t.nombre}</span>
+                  <span className="cat-cuenta">{t.total.toLocaleString("es")} puntos</span>
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

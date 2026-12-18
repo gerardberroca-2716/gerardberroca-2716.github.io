@@ -29,7 +29,7 @@ export const esquemaIndice = z.object({
 export const esquemaPunto = z.tuple([
   z.string().min(1),
   z.number().min(0).max(1024),
-  z.number().min(0).max(1024),
+  z.number().min(-1024).max(0),
   z.string().min(1),
   z.string(),
   z.string(),
@@ -44,7 +44,7 @@ export const esquemaFilaBusqueda = z.tuple([
   z.string().min(1),
   z.string().min(1),
   z.number().min(0).max(1024),
-  z.number().min(0).max(1024),
+  z.number().min(-1024).max(0),
   z.string().min(1),
   z.string(),
 ]);
