@@ -132,6 +132,8 @@ export const useProgreso = create<Estado>()(
       version: VERSION_PROGRESO,
       storage: createJSONStorage(almacenamiento),
       partialize: (s) => ({ puntos: s.puntos }),
+      // Sin cambios de forma todavía: si en el futuro version sube, aquí se transforma el estado viejo.
+      migrate: (estado) => estado as { puntos: Record<string, EntradaProgreso> },
     },
   ),
 );

@@ -10,7 +10,10 @@ import { buscar } from "@/lib/buscar";
 import { contarFavoritos, useProgreso } from "@/lib/progreso";
 
 type EtiquetaGeo = { nombre: string; x: number; y: number; principal?: boolean };
-type GeoEtiquetas = { etiquetas: EtiquetaGeo[] };
+type GeoEtiquetas = { vista: [number, number, number, number]; etiquetas: EtiquetaGeo[] };
+
+const fmtNum = new Intl.NumberFormat("es-ES");
+const fmt = (n: number) => fmtNum.format(n);
 
 const ESTILO_ACTIVO = { radius: 5, weight: 1.3, fillOpacity: 0.92, opacity: 0.95 };
 const ESTILO_ENCONTRADO = { radius: 5, weight: 1, fillOpacity: 0.16, opacity: 0.45 };
@@ -29,17 +32,18 @@ export default function MapaInterno() {
   const [modalProgreso, setModalProgreso] = useState(false);
   const [mensaje, setMensaje] = useState<string | null>(null);
   const [cargandoKind, setCargandoKind] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
+  const [dibujados, setDibujados] = useState(0);
+  const [avanceDibujo, setAvanceDibujo] = useState<{ procesados: number; total: number } | null>(null);
+  const [indiceResultado, setIndiceResultado] = useState(0);
 
   const contenedorRef = useRef<HTMLDivElement | null>(null);
   const mapaRef = useRef<L.Map | null>(null);
   const panesListos = useRef(false);
-  const renderFondoRef = useRef<L.Canvas | null>(null);
-  const renderViasRef = useRef<L.Canvas | null>(null);
   const renderPuntosRef = useRef<L.Canvas | null>(null);
   const highlightRef = useRef<L.CircleMarker | null>(null);
   const clusterRef = useRef<MarkerClusterGroup<L.CircleMarker> | null>(null);
   const marcadoresRef = useRef<Map<string, L.CircleMarker>>(new Map());
-  const capasRef = useRef<Map<string, L.LayerGroup>>(new Map());
   const puntosRef = useRef<Map<string, Punto>>(new Map());
   const filasRef = useRef<Map<string, Punto[]>>(new Map());
   const kindPorIdRef = useRef<Map<string, string>>(new Map());
@@ -47,8 +51,11 @@ export default function MapaInterno() {
   const busquedaRef = useRef<FilaBusqueda[] | null>(null);
   const indiceRef = useRef<Indice | null>(null);
   const activosRef = useRef<Set<string>>(new Set());
+  const visiblesRef = useRef<Set<string>>(new Set());
   const soloNoEncontradosRef = useRef(false);
   const archivoRef = useRef<HTMLInputElement | null>(null);
+  const modalCajaRef = useRef<HTMLDivElement | null>(null);
+  const modalBotonRef = useRef<HTMLButtonElement | null>(null);
   const ajustarVistaRef = useRef<(() => void) | null>(null);
 
   const progreso = useProgreso((s) => s.puntos);
@@ -74,8 +81,6 @@ export default function MapaInterno() {
   const favoritos = useMemo(() => contarFavoritos(progreso), [progreso]);
   const total = indice?.total ?? 0;
   const porcentaje = total ? Math.min(100, Math.round((encontrados / total) * 1000) / 10) : 0;
-  let visibles = 0;
-  for (const t of indice?.tipos ?? []) if (activos.has(t.id)) visibles += t.total;
 
   // ---------- estilo y filtros de marcadores ----------
   const estiloDe = useCallback(
@@ -106,19 +111,41 @@ export default function MapaInterno() {
     const cluster = clusterRef.current;
     if (!cluster) return;
     const estado = useProgreso.getState().puntos;
-    const soloNoEncontradas = soloNoEncontradosRef.current;
-    const activosAhora = activosRef.current;
+    const soloNoEncontradosAhora = soloNoEncontradosRef.current;
+    const visibles = visiblesRef.current;
     const agregar: L.CircleMarker[] = [];
     const quitar: L.CircleMarker[] = [];
-    for (const [id, marcador] of marcadoresRef.current) {
-      const kind = kindPorIdRef.current.get(id);
-      const visible = Boolean(kind && activosAhora.has(kind)) && !(soloNoEncontradas && estado[id]?.e);
-      const esta = cluster.hasLayer(marcador);
-      if (visible && !esta) agregar.push(marcador);
-      else if (!visible && esta) quitar.push(marcador);
+
+    // 1) puntos de categorías activas (solo categorías ya cargadas)
+    for (const kind of activosRef.current) {
+      const filas = filasRef.current.get(kind);
+      if (!filas) continue;
+      for (const p of filas) {
+        const id = p[0];
+        const marcador = marcadoresRef.current.get(id);
+        if (!marcador) continue;
+        const debeVerse = !(soloNoEncontradosAhora && estado[id]?.e);
+        if (debeVerse && !visibles.has(id)) {
+          visibles.add(id);
+          agregar.push(marcador);
+        } else if (!debeVerse && visibles.has(id)) {
+          visibles.delete(id);
+          quitar.push(marcador);
+        }
+      }
     }
-    if (quitar.length) cluster.removeLayers(quitar as L.CircleMarker[]);
-    if (agregar.length) cluster.addLayers(agregar as L.CircleMarker[]);
+    // 2) los que ya no pertenecen a ninguna categoría activa
+    for (const id of Array.from(visibles)) {
+      const kind = kindPorIdRef.current.get(id);
+      if (!kind || !activosRef.current.has(kind)) {
+        visibles.delete(id);
+        const marcador = marcadoresRef.current.get(id);
+        if (marcador) quitar.push(marcador);
+      }
+    }
+    if (quitar.length) cluster.removeLayers(quitar);
+    if (agregar.length) cluster.addLayers(agregar);
+    setDibujados(visibles.size);
   }, []);
 
   // ---------- selección ----------
@@ -254,15 +281,21 @@ export default function MapaInterno() {
     [activarKind, sincronizarVisibles],
   );
 
-  const mostrarTodo = useCallback(() => {
+  const mostrarTodo = useCallback(async () => {
     if (!indiceRef.current) return;
-    const todos = new Set<string>();
-    for (const t of indiceRef.current.tipos) if (t.total > 0) todos.add(t.id);
-    activosRef.current = todos;
-    setActivos(todos);
+    const todos = indiceRef.current.tipos.filter((t) => t.total > 0).map((t) => t.id);
+    const conjunto = new Set(todos);
+    activosRef.current = conjunto;
+    setActivos(conjunto);
+    setCargandoKind("todas");
+    try {
+      const pares = await Promise.all(todos.map(async (k) => [k, await asegurarPuntos(k)] as const));
+      for (const [k, filas] of pares) crearMarcadores(k, filas);
+    } finally {
+      setCargandoKind(null);
+    }
     sincronizarVisibles();
-    for (const k of todos) void activarKind(k);
-  }, [activarKind, sincronizarVisibles]);
+  }, [asegurarPuntos, crearMarcadores, sincronizarVisibles]);
 
   const ocultarTodo = useCallback(() => {
     activosRef.current = new Set();
@@ -278,7 +311,14 @@ export default function MapaInterno() {
           setFilasBusqueda(busquedaRef.current);
         }
         const fila = busquedaRef.current.find((f) => f[0] === id);
-        if (!fila) return;
+        if (!fila) {
+          setAviso(`No encontramos el punto «${id}».`);
+          const url = new URL(window.location.href);
+          url.searchParams.delete("p");
+          window.history.replaceState(null, "", url.toString());
+          return;
+        }
+        setAviso(null);
         const kind = fila[1];
         if (!activosRef.current.has(kind)) {
           const s = new Set(activosRef.current);
@@ -307,10 +347,6 @@ export default function MapaInterno() {
     let cancelado = false;
     const contenedor = contenedorRef.current;
     if (!contenedor) return;
-    const marcadores = marcadoresRef.current;
-    const puntos = puntosRef.current;
-    const filas = filasRef.current;
-    const kindPorId = kindPorIdRef.current;
 
     const mapa = L.map(contenedor, {
       crs: L.CRS.Simple,
@@ -346,8 +382,6 @@ export default function MapaInterno() {
       if (nombre === "etiquetas") pane.style.pointerEvents = "none";
     }
     mapa.getPane("puntos")!.style.pointerEvents = "auto";
-    renderFondoRef.current = L.canvas({ pane: "fondo", padding: 0.4 });
-    renderViasRef.current = L.canvas({ pane: "vias", padding: 0.4 });
     renderPuntosRef.current = L.canvas({ pane: "puntos", padding: 0.4 });
 
     const cluster = new MarkerClusterGroup<L.CircleMarker>({
@@ -355,6 +389,12 @@ export default function MapaInterno() {
       showCoverageOnHover: false,
       spiderfyOnMaxZoom: true,
       zoomToBoundsOnClick: true,
+      chunkedLoading: true,
+      chunkInterval: 60,
+      chunkDelay: 20,
+      chunkProgress: (procesados: number, total: number) => {
+        setAvanceDibujo(procesados >= total ? null : { procesados, total });
+      },
       maxClusterRadius: (zoom) => (zoom < 0.5 ? 50 : zoom < 1.5 ? 44 : 36),
       iconCreateFunction: (c) => {
         const n = c.getChildCount();
@@ -407,7 +447,7 @@ export default function MapaInterno() {
         if (!panesListos.current) {
           panesListos.current = true;
           dibujarBase(mapa, geo.etiquetas);
-          ajustarVista();
+          if (Array.isArray(geo.vista) && geo.vista.length === 4) ajustarVista(geo.vista);
         }
 
         // categorías destacadas activas por defecto
@@ -427,22 +467,68 @@ export default function MapaInterno() {
     return () => {
       cancelado = true;
       observador.disconnect();
-      mapa.remove();
+      // detener cualquier cola de chunkedLoading del cluster antes de destruir el mapa
+      try {
+        clusterRef.current?.clearLayers();
+      } catch {
+        /* el cluster ya podía estar destruido */
+      }
+      // el renderer de canvas puede tener un rAF de redibujo pendiente: destruimos el mapa en el siguiente frame
+      const mapaParaBorrar = mapa;
+      requestAnimationFrame(() => {
+        try {
+          mapaParaBorrar.remove();
+        } catch {
+          /* ya destruido */
+        }
+      });
       mapaRef.current = null;
       clusterRef.current = null;
       panesListos.current = false;
-      renderFondoRef.current = null;
-      renderViasRef.current = null;
       renderPuntosRef.current = null;
       highlightRef.current = null;
       marcadoresRef.current.clear();
-      capasRef.current.clear();
+      visiblesRef.current.clear();
       puntosRef.current.clear();
       filasRef.current.clear();
       kindPorIdRef.current.clear();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Accesibilidad del modal "Mi progreso": foco inicial, Escape, trampa de Tab y devolución del foco.
+  useEffect(() => {
+    if (!modalProgreso) return;
+    const caja = modalCajaRef.current;
+    const anterior = modalBotonRef.current;
+    const primerBoton = caja?.querySelector<HTMLElement>("button, input, [tabindex]:not([tabindex='-1'])");
+    primerBoton?.focus();
+    const alPulsar = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setModalProgreso(false);
+        return;
+      }
+      if (e.key !== "Tab" || !caja) return;
+      const focos = Array.from(
+        caja.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"),
+      ).filter((el) => !el.hasAttribute("disabled") && el.offsetParent !== null);
+      if (!focos.length) return;
+      const primero = focos[0];
+      const ultimo = focos[focos.length - 1];
+      if (e.shiftKey && document.activeElement === primero) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primero.focus();
+      }
+    };
+    document.addEventListener("keydown", alPulsar);
+    return () => {
+      document.removeEventListener("keydown", alPulsar);
+      anterior?.focus();
+    };
+  }, [modalProgreso]);
 
   // -------------------- render --------------------
   const grupos = useMemo(() => {
@@ -485,6 +571,7 @@ export default function MapaInterno() {
 
   const seleccionarResultado = (fila: FilaBusqueda) => {
     setConsulta("");
+    setIndiceResultado(0);
     void abrirPorId(fila[0]);
   };
 
@@ -502,14 +589,14 @@ export default function MapaInterno() {
             onClick={() => setPanelAbierto((v) => !v)}
             aria-expanded={panelAbierto}
           >
-            {panelAbierto ? "Contraer" : `Puntos (${total.toLocaleString("es")}) · ${encontrados} encontrados`}
+            {panelAbierto ? "Contraer" : `Puntos (${fmt(total)}) · ${encontrados === 1 ? "1 encontrado" : `${fmt(encontrados)} encontrados`}`}
           </button>
           <div className="panel-tope">
             <div className="panel-titulo">
               <h1>Mapa de Leonida</h1>
             </div>
             <p className="panel-credito">
-              {total.toLocaleString("es")} puntos ·{" "}
+              {fmt(total)} puntos ·{" "}
               <a href="https://gta6.fbritoferreira.com/" target="_blank" rel="noopener noreferrer">
                 Open GTA 6 Map
               </a>{" "}
@@ -525,7 +612,32 @@ export default function MapaInterno() {
                 placeholder="Buscar: cajero, Vice City, callejón…"
                 value={consulta}
                 autoComplete="off"
-                onChange={(e) => setConsulta(e.target.value)}
+                role="combobox"
+                aria-expanded={consulta.trim().length > 1 && resultados.length > 0}
+                aria-controls="lista-resultados"
+                aria-autocomplete="list"
+                onChange={(e) => {
+                  setConsulta(e.target.value);
+                  setIndiceResultado(0);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") {
+                    setConsulta("");
+                    return;
+                  }
+                  if (!resultados.length) return;
+                  if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    setIndiceResultado((i) => (i + 1) % resultados.length);
+                  } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    setIndiceResultado((i) => (i - 1 + resultados.length) % resultados.length);
+                  } else if (e.key === "Enter") {
+                    e.preventDefault();
+                    const fila = resultados[Math.min(indiceResultado, resultados.length - 1)];
+                    if (fila) seleccionarResultado(fila);
+                  }
+                }}
                 onFocus={() => {
                   if (!busquedaRef.current) {
                     void cargarBusqueda().then((rows) => {
@@ -536,10 +648,17 @@ export default function MapaInterno() {
                 }}
               />
               {consulta.trim().length > 1 && resultados.length > 0 && (
-                <ul className="buscador-resultados">
-                  {resultados.map((f) => (
-                    <li key={f[0]}>
-                      <button type="button" onClick={() => seleccionarResultado(f)}>
+                <ul className="buscador-resultados" id="lista-resultados" role="listbox">
+                  {resultados.map((f, i) => (
+                    <li key={f[0]} role="presentation">
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={i === indiceResultado}
+                        className={i === indiceResultado ? "activo" : undefined}
+                        onMouseEnter={() => setIndiceResultado(i)}
+                        onClick={() => seleccionarResultado(f)}
+                      >
                         {f[4]}
                         <small>
                           {nombresKind[f[1]] ?? f[1]}
@@ -555,6 +674,11 @@ export default function MapaInterno() {
 
           <div className="panel-cuerpo">
             {error && <p style={{ color: "var(--ambar)" }}>{error}</p>}
+            {aviso && (
+              <p className="aviso-ayuda" role="status" style={{ color: "var(--ambar)" }}>
+                {aviso}
+              </p>
+            )}
 
             {punto && tipoSel ? (
               <div className="ficha">
@@ -620,7 +744,7 @@ export default function MapaInterno() {
                 <div className="progreso-caja">
                   <div className="progreso-texto">
                     <span>
-                      <b>{encontrados}</b> de {total.toLocaleString("es")} encontrados
+                      <b>{fmt(encontrados)}</b> de {fmt(total)} encontrados
                     </span>
                     <span>{porcentaje}%</span>
                   </div>
@@ -654,13 +778,27 @@ export default function MapaInterno() {
                 </div>
 
                 <div className="panel-acciones">
-                  <button type="button" className="btn btn-pequeno btn-sec" onClick={() => setModalProgreso(true)}>
+                  <button
+                    ref={modalBotonRef}
+                    type="button"
+                    className="btn btn-pequeno btn-sec"
+                    onClick={() => setModalProgreso(true)}
+                  >
                     Mi progreso ({favoritos} ★)
                   </button>
                   <span className="chip">
-                    Mostrando <b>{visibles.toLocaleString("es")}</b> puntos
+                    Mostrando <b>{fmt(dibujados)}</b> puntos
                   </span>
-                  {cargandoKind && <span className="chip">Cargando {nombresKind[cargandoKind] ?? cargandoKind}…</span>}
+                  {cargandoKind && (
+                    <span className="chip">
+                      {cargandoKind === "todas" ? "Cargando todas…" : `Cargando ${nombresKind[cargandoKind] ?? cargandoKind}…`}
+                    </span>
+                  )}
+                  {avanceDibujo && (
+                    <span className="chip" role="status">
+                      Dibujando {fmt(avanceDibujo.procesados)}/{fmt(avanceDibujo.total)}…
+                    </span>
+                  )}
                 </div>
 
                 {grupos.map((g) => (
@@ -692,7 +830,7 @@ export default function MapaInterno() {
                                 {t.icono}
                               </span>
                               <span className="kind-nombre">{t.nombre}</span>
-                              <span className="kind-cuenta">{t.total.toLocaleString("es")}</span>
+                              <span className="kind-cuenta">{fmt(t.total)}</span>
                             </button>
                             {on && (
                               <button type="button" className="kind-solo" onClick={() => soloEste(t.id)}>
@@ -727,7 +865,7 @@ export default function MapaInterno() {
 
       {modalProgreso && (
         <div className="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-progreso">
-          <div className="tarjeta modal">
+          <div className="tarjeta modal" ref={modalCajaRef}>
             <h2 id="titulo-modal-progreso">Mi progreso</h2>
             <p className="aviso-ayuda">
               Tu progreso se guarda solo en este dispositivo (sin cuentas ni servidores). Exporta un archivo para

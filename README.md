@@ -6,7 +6,7 @@ Web fan de *Grand Theft Auto VI* (Leónida / Vice City): mapa interactivo con m�
 - **El mapa nunca se bloquea:** sin login se usa todo (búsqueda, filtros, marcar encontrados, favoritos, notas, exportar/importar). No hay muros de registro.
 - **Primero en español.**
 - **Datos honestos:** todo sale de fuentes abiertas citadas (Open GTA 6 Map, CC BY 4.0) y cada pieza de contenido lista sus fuentes.
-- **Ligero:** mapa vectorial propio en canvas (Leaflet), sin WebGL, sin dependencias pagas.
+- **Ligero:** Leaflet + canvas + clústeres, mapa base rasterizado propio (2048 px, 173 KB) y datos por categoría bajo demanda. Sin WebGL ni dependencias pagas.
 
 ## Arranque rápido
 ```bash

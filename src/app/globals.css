@@ -713,7 +713,8 @@ p {
 }
 
 .buscador-resultados li button:hover,
-.buscador-resultados li button:focus-visible {
+.buscador-resultados li button:focus-visible,
+.buscador-resultados li button.activo {
   background: rgba(255, 61, 139, 0.18);
 }
 
@@ -1062,12 +1063,16 @@ p {
     border-top: 1px solid var(--borde-fuerte);
     border-radius: 18px 18px 0 0;
     box-shadow: 0 -14px 50px rgba(0, 0, 0, 0.6);
-    transform: translateY(calc(100% - 104px));
+    transform: translateY(calc(100% - 56px));
     transition: transform 0.24s ease;
   }
 
   .panel.abierto {
     transform: translateY(0);
+  }
+
+  .panel:not(.abierto) .panel-tope {
+    visibility: hidden;
   }
 
   .panel-asa {

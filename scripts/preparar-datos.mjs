@@ -126,7 +126,7 @@ async function main() {
     }
     vista = [x0, y0, x1, y1];
   }
-  escribir(path.join(OUT_GEO, "etiquetas.json"), { etiquetas });
+  escribir(path.join(OUT_GEO, "etiquetas.json"), { vista, etiquetas });
   escribir(path.join(CACHE, "base.json"), {
     fuente: "Open GTA 6 Map (fbritoferreira), CC BY 4.0 — modificado (1 decimal, y invertida)",
     vista,

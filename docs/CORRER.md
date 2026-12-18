@@ -12,7 +12,7 @@ Todo desde `C:\HelixCore\projects\equipo\gta6` (bash de Git en Windows).
 | Desarrollo (puerto 3100) | `pnpm dev` |
 | Build estático → `out/` | `pnpm build` |
 | Servir `out/` | `node scripts/servir.mjs 3100` (o `pnpm start` tras build) |
-| Regenerar datos del mapa | `node scripts/preparar-datos.mjs` |
+| Regenerar datos del mapa | `node scripts/preparar-datos.mjs` y luego `node scripts/mapa-fondo.mjs` |
 | Validar datos | `pnpm datos:validar` |
 | Tests unitarios (vitest) | `pnpm test` |
 | Tests E2E (Playwright, escritorio + móvil 375×812) | `pnpm test:e2e` |
@@ -25,7 +25,9 @@ Todo desde `C:\HelixCore\projects\equipo\gta6` (bash de Git en Windows).
 - `public/datos/indice.json` — grupos, 55 categorías, totales
 - `public/datos/puntos/<kind>.json` — puntos por categoría (9305 en total). Tupla: `[id, x, y, nombre, tipo, descripcion, area, confianza, edicion]`
 - `public/datos/busqueda.json` — índice plano para el buscador
-- `public/geo/base.json` — tierra, capas, vías, trenes, distritos, rótulos (mapa base vectorial propio)
+- `.cache/gta6/base.json` — datos vectoriales del mapa base (tierra, capas, vías, trenes, distritos, rótulos); NO se publica
+- `public/geo/fondo.webp` — el mapa base rasterizado (2048×2048, ~173 KB) que dibuja `scripts/mapa-fondo.mjs` a partir de base.json
+- `public/geo/etiquetas.json` — rótulos de zona y vista inicial (`vista`)
 
 Coordenadas en "unidades de mapa" 0..1024 con **y invertida** (arriba = 1024) para que `L.CRS.Simple` las dibuje directo como `[lat, lng]`.
 

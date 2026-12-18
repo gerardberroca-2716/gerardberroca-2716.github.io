@@ -15,7 +15,6 @@ const base = JSON.parse(fs.readFileSync(archivoBase, "utf-8"));
 
 const TAM = 2048;
 const S = TAM / 1024;
-const py = (y) => (1024 - y) * S; // base.json ya trae y invertida (arriba=1024)
 
 const html = `<!doctype html><html><body style="margin:0;background:#081d36">
 <canvas id="c" width="${TAM}" height="${TAM}"></canvas>

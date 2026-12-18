@@ -42,7 +42,7 @@ for (const tipo of indice.tipos) {
       continue;
     }
     const p = r.data;
-    if (p[1] !== undefined && ids.has(p[0])) errores.push(`id duplicado: ${p[0]}`);
+    if (ids.has(p[0])) errores.push(`id duplicado: ${p[0]}`);
     ids.add(p[0]);
     totalPuntos += 1;
   }

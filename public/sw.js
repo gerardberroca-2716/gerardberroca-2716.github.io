@@ -6,6 +6,7 @@ const SHELL = [
   "/guias/",
   "/historia/",
   "/acerca/",
+  "/offline/",
   "/manifest.webmanifest",
   "/datos/indice.json",
   "/geo/fondo.webp",
@@ -51,7 +52,7 @@ self.addEventListener("fetch", (event) => {
           const directa = await cache.match(req);
           if (directa) return directa;
           const ruta = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
-          return (await cache.match(ruta)) || (await cache.match("/")) || Response.error();
+          return (await cache.match(ruta)) || (await cache.match("/offline/")) || (await cache.match("/")) || Response.error();
         })
     );
     return;
@@ -84,6 +85,12 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(async () => (await caches.match(req)) || Response.error())
     );
+    return;
+  }
+
+  // Router de Next (payloads RSC .txt de /_next/ fuera de static): red primero, sin cachear entre builds.
+  if (url.pathname.startsWith("/_next/")) {
+    event.respondWith(fetch(req).catch(async () => (await caches.match(req)) || Response.error()));
     return;
   }
 

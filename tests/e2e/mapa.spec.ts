@@ -1,12 +1,36 @@
+import fs from "node:fs";
+import path from "node:path";
 import { expect, test } from "@playwright/test";
+
+const indice = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public", "datos", "indice.json"), "utf-8"));
+const KINDS_CON_DATOS = indice.tipos.filter((t: { total: number }) => t.total > 0).length;
+const TOTAL = indice.total as number;
+
+async function cifraMostrada(page: import("@playwright/test").Page): Promise<number> {
+  const texto = await page.locator(".panel-cuerpo").innerText();
+  const m = texto.match(/Mostrando\s+([\d.]+)\s+puntos/);
+  return m ? Number(m[1].replace(/\./g, "")) : -1;
+}
+
+/** En móvil el panel arranca colapsado (solo asa): hay que abrirlo antes de usar el buscador. */
+async function abrirPanel(page: import("@playwright/test").Page) {
+  const asa = page.locator(".panel-asa");
+  if (await asa.isVisible()) {
+    const abierto = await page.locator(".panel").evaluate((el) => el.classList.contains("abierto"));
+    if (!abierto) await asa.click();
+    await expect(page.locator(".panel")).toHaveClass(/abierto/);
+    await expect(page.locator("#buscador-mapa")).toBeVisible();
+  }
+}
 
 test.describe("mapa interactivo", () => {
   test("abre sin login y permite buscar, marcar y persistir el progreso", async ({ page }) => {
     await page.goto("/mapa/");
     await expect(page.locator(".leaflet-container")).toBeVisible();
-    await expect(page.locator(".kind-fila")).toHaveCount(51);
+    await expect(page.locator(".kind-fila")).toHaveCount(KINDS_CON_DATOS);
     await expect(page.locator(".panel-cuerpo")).not.toContainText(/iniciar sesión|log in|sign in|crear cuenta/i);
 
+    await abrirPanel(page);
     const buscador = page.locator("#buscador-mapa");
     await buscador.fill("cajero");
     await expect(page.locator(".buscador-resultados li").first()).toBeVisible();
@@ -23,6 +47,7 @@ test.describe("mapa interactivo", () => {
     // recarga: el progreso sigue ahí
     await page.reload();
     await expect(page.locator(".panel")).toBeVisible();
+    await abrirPanel(page);
     await page.locator("#buscador-mapa").fill(nombre);
     await page.locator(".buscador-resultados li button").first().click();
     await expect(page.locator(".ficha h2")).toHaveText(nombre);
@@ -33,6 +58,7 @@ test.describe("mapa interactivo", () => {
     await expect(page.getByRole("button", { name: /★ favorito/i })).toBeVisible();
     await page.locator("#nota-punto").fill("probar en la próxima sesión");
     await page.reload();
+    await abrirPanel(page);
     await page.locator("#buscador-mapa").fill(nombre);
     await page.locator(".buscador-resultados li button").first().click();
     await expect(page.locator("#nota-punto")).toHaveValue("probar en la próxima sesión");
@@ -46,11 +72,11 @@ test.describe("mapa interactivo", () => {
 
   test("activar y desactivar todas las categorías", async ({ page }) => {
     await page.goto("/mapa/");
-    await expect(page.locator(".kind-fila")).toHaveCount(51);
+    await expect(page.locator(".kind-fila")).toHaveCount(KINDS_CON_DATOS);
     await page.getByRole("button", { name: "Desactivar todas", exact: true }).click();
-    await expect(page.locator(".panel-cuerpo")).toContainText("Mostrando 0 puntos");
+    await expect.poll(() => cifraMostrada(page)).toBe(0);
     await page.getByRole("button", { name: "Activar todas", exact: true }).click();
-    await expect(page.locator(".panel-cuerpo")).toContainText(/Mostrando 9\.?305 puntos/);
+    await expect.poll(() => cifraMostrada(page)).toBe(TOTAL);
   });
 
   test("exporta el progreso como archivo JSON", async ({ page }) => {

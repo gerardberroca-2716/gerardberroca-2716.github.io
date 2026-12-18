@@ -38,3 +38,18 @@
 - **Servidor local:** `scripts/servir.mjs` (puerto 3100, gzip para texto/json/js/css/html y cache-control para /_next/static, /datos, /geo, /iconos). Lighthouse se midió contra este servidor sirviendo `out/`.
 - **Puerto 3100** (no 3000) para evitar choques con otros proyectos de la PC.
 - **Dominio:** provisional `https://gtall6.com` en metadata/sitemap; el nombre "GTAll6" es el que dictó Duvan el 17-dic. No se verificó disponibilidad del dominio.
+
+## 7. Correcciones de la revisión de Ego (T09) y del QA de Morty (T08)
+- **Service worker (`public/sw.js`)** — `/_next/` (payloads del router RSC, fuera de `/_next/static`) pasa a **red primero**; antes era cache-primero y podía servir payloads viejos tras un redeploy. Añadida página `/offline/` como respaldo de navegación.
+- **Modal "Mi progreso"** — foco inicial en el primer control, `Escape` cierra, trampa de `Tab` dentro del modal y devolución del foco al botón que lo abrió.
+- **Buscador** — flechas ↑/↓ recorren resultados, `Enter` abre, `Escape` limpia, `aria-expanded`/`role=combobox`/`listbox`/`option`.
+- **`?p=` inexistente** — aviso visible ("No encontramos el punto «…»") y se quita el parámetro de la URL.
+- **Migración de progreso** — `migrate` en el store (no-op hoy, listo para version 2).
+- **Vista inicial** — sale del dataset (`vista` en `public/geo/etiquetas.json`), ya no está hardcodeada.
+- **"Activar todas"** — antes tardaba ~2 min (51 activaciones en paralelo, cada una recorriendo todos los marcadores y re-clusterizando). Ahora: una sola carga (`Promise.all`), una sola sincronización (recorre solo categorías activas y mantiene un `Set` de visibles) y clusters con `chunkedLoading` (60 ms/20 ms) + chip de avance "Dibujando X/Y…". Medido en 375×812 y 1280×800: completa en ~0,2 s; el chip pasa a "Mostrando 9.305 puntos".
+- **Error JS al salir del mapa** (`undefined.save` / `undefined.clearRect`) — el renderer canvas tenía un rAF de redibujo pendiente cuando se desmontaba el mapa: se detiene la cola del cluster (`clearLayers()`) y el `map.remove()` se difiere un frame. 0 errores en 8 navegaciones seguidas /mapa/?p= → /guias/.
+- **Panel colapsado móvil** — ya no corta el buscador: colapsado muestra solo el asa (56 px) y `.panel-tope` se oculta.
+- **Plural y formato** — "1 encontrado", `Intl.NumberFormat("es-ES")` en contadores y progreso.
+- **Iconos** — `metadata.icons` declara 192, 512 y apple-touch 180.
+- **Limpieza** — fuera `maplibre-gl` e `idb` de dependencias; fuera refs muertas (`renderFondoRef`, `renderViasRef`, `capasRef`); lint 0 errores / 4 warnings (los 4, intencionales: cleanup de refs en el efecto del mapa).
+- **Firmas pendientes de Duvan** — desvíos F1–F6 anotados en `spec/PENDIENTES.md`.

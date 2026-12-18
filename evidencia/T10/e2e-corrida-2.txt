@@ -1,0 +1,16 @@
+$ playwright test
+
+Running 10 tests using 1 worker
+
+  ok  1 [escritorio] › tests\e2e\contenido.spec.ts:4:3 › contenido › home → mapa → guías → historia → acerca (1.9s)
+  ok  2 [escritorio] › tests\e2e\mapa.spec.ts:27:3 › mapa interactivo › abre sin login y permite buscar, marcar y persistir el progreso (2.6s)
+  ok  3 [escritorio] › tests\e2e\mapa.spec.ts:67:3 › mapa interactivo › enlace directo ?p=id abre la ficha del punto sin iniciar sesión (867ms)
+  ok  4 [escritorio] › tests\e2e\mapa.spec.ts:73:3 › mapa interactivo › activar y desactivar todas las categorías (1.2s)
+  ok  5 [escritorio] › tests\e2e\mapa.spec.ts:82:3 › mapa interactivo › exporta el progreso como archivo JSON (1.6s)
+  ok  6 [movil] › tests\e2e\contenido.spec.ts:4:3 › contenido › home → mapa → guías → historia → acerca (1.7s)
+  ok  7 [movil] › tests\e2e\mapa.spec.ts:27:3 › mapa interactivo › abre sin login y permite buscar, marcar y persistir el progreso (3.4s)
+  ok  8 [movil] › tests\e2e\mapa.spec.ts:67:3 › mapa interactivo › enlace directo ?p=id abre la ficha del punto sin iniciar sesión (955ms)
+  ok  9 [movil] › tests\e2e\mapa.spec.ts:73:3 › mapa interactivo › activar y desactivar todas las categorías (1.3s)
+  ok 10 [movil] › tests\e2e\mapa.spec.ts:82:3 › mapa interactivo › exporta el progreso como archivo JSON (1.7s)
+
+  10 passed (20.0s)

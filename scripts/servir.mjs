@@ -25,7 +25,7 @@ http
   .createServer((req, res) => {
     let ruta = decodeURIComponent(new URL(req.url, "http://x").pathname);
     let archivo = path.join(raiz, ruta);
-    if (!archivo.startsWith(raiz)) {
+    if (archivo !== raiz && !archivo.startsWith(raiz + path.sep)) {
       res.writeHead(403).end();
       return;
     }

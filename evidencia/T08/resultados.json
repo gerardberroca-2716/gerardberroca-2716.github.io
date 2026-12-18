@@ -1,0 +1,1759 @@
+{
+  "ejecutado": "2026-12-18T05:36:43.842Z",
+  "base": "http://127.0.0.1:3100",
+  "buildInicio": {
+    "sha256_12": "ba74a5996bb4",
+    "mapa/index.html": {
+      "mtime": "2026-12-18T05:35:30.466Z",
+      "size": 11480
+    },
+    "index.html": {
+      "mtime": "2026-12-18T05:35:30.454Z",
+      "size": 22257
+    },
+    "sw.js": {
+      "mtime": "2026-12-18T05:35:12.255Z",
+      "size": 3032
+    },
+    "chunks": 10,
+    "ultimoChunkMtime": "2026-12-18T05:35:21.684Z"
+  },
+  "vistas": {
+    "escritorio": {
+      "pref": "escritorio",
+      "vista": "1280x800",
+      "step": 29,
+      "console": [],
+      "pageerrors": [
+        {
+          "step": 24,
+          "texto": "Cannot read properties of undefined (reading 'save')"
+        }
+      ],
+      "http": [],
+      "failed": [],
+      "dialogs": [
+        {
+          "step": 20,
+          "tipo": "confirm",
+          "mensaje": "¿Borrar todo tu progreso (encontrados, favoritos y notas) de este dispositivo?"
+        }
+      ],
+      "bytesByStep": {
+        "1": 150999,
+        "2": -2771,
+        "5": -225,
+        "6": -225,
+        "8": -4645,
+        "12": -4645,
+        "14": -10125,
+        "22": -4581,
+        "23": -4580,
+        "24": -219,
+        "25": -219,
+        "26": -219,
+        "27": -219,
+        "28": -219,
+        "29": -539
+      },
+      "reqByStep": {
+        "1": 8,
+        "2": 12,
+        "5": 1,
+        "6": 1,
+        "8": 21,
+        "12": 21,
+        "14": 45,
+        "22": 19,
+        "23": 21,
+        "24": 1,
+        "25": 1,
+        "26": 1,
+        "27": 1,
+        "28": 1,
+        "29": 3
+      },
+      "puntosReqByStep": {
+        "2": 5,
+        "6": 1,
+        "8": 6,
+        "12": 6,
+        "14": 45,
+        "22": 5,
+        "23": 6
+      },
+      "pasos": [
+        {
+          "n": 1,
+          "slug": "home",
+          "titulo": "Home carga",
+          "estado": "PASA",
+          "ms": 400,
+          "notas": "h1=\"El mapa de GTA 6 en español, abierto y sin registro.\" · carga=77ms · scrollW=1280/1280 · patrones login=[] · pw=0 · forms=0",
+          "captura": "escritorio-01-home.png",
+          "lt": {
+            "n": 1,
+            "totalMs": 63,
+            "maxMs": 63
+          },
+          "error": null
+        },
+        {
+          "n": 2,
+          "slug": "home-clic-mapa",
+          "titulo": "Clic en 'Abrir el mapa interactivo'",
+          "estado": "PASA",
+          "ms": 466,
+          "notas": "URL=/mapa/ · nav=463ms",
+          "captura": "escritorio-02-home-clic-mapa.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 3,
+          "slug": "mapa-carga",
+          "titulo": "Mapa listo: canvas Leaflet, panel con categorías, clusters",
+          "estado": "PASA",
+          "ms": 219,
+          "notas": "desde clic=NaNms · canvas=1 · categorías=51 (activas 5) · Mostrando 1265 puntos · clusters=8,4,2,10,41,58,40,78,47,83,176,48,47,27,45,110,50,19,74,71,31,30,22,12,13,24,7,4,7,27,15,14,6,5,4,2,2 suma=1263 · asa=\"Puntos (9305) · 0 encontrados\" (display none) · scrollW=1280/1280",
+          "captura": "escritorio-03-mapa-carga.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 4,
+          "slug": "sin-login",
+          "titulo": "Sin login: barrido de textos de cuenta en /mapa/",
+          "estado": "PASA",
+          "ms": 6,
+          "notas": "patrones=[] · clickables=[] · pw=0 · forms=0",
+          "captura": "escritorio-04-sin-login.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 5,
+          "slug": "buscar-cajero",
+          "titulo": "Buscar 'cajero' en el buscador",
+          "estado": "PASA",
+          "ms": 102,
+          "notas": "resultados=24 en 92ms · primeros: \"Cajero automáticoTiendas y servicios · Port Gellhorn\" / \"Cajero automáticoTiendas y servicios · Port Gellhorn\" / \"Cajero automáticoTiendas y servicios · Port Gellhorn\" / \"Cajero automáticoTiendas y servicios · Port Gellhorn\"",
+          "captura": "escritorio-05-buscar-cajero.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 6,
+          "slug": "abrir-resultado",
+          "titulo": "Abrir el primer resultado → ficha",
+          "estado": "PASA",
+          "ms": 422,
+          "notas": "ficha=\"Cajero automático\" en 94ms · tipo=\"🛍 Tiendas y servicios\" · zona=\"Cajero automático · Port Gellhorn\" · desc=\"(sin descripción)\" · botones=[\"Marcar encontrado\",\"☆ Favorito\"] · url=/mapa/?p=atm-001 · ficha.top=194 bottom=502 textarea.inVp=true",
+          "captura": "escritorio-06-abrir-resultado.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 7,
+          "slug": "marcar-encontrado",
+          "titulo": "Marcar encontrado",
+          "estado": "PASA",
+          "ms": 63,
+          "notas": "botón=\"✓ Encontrado\" en 57ms · localStorage puntos={\"atm-001\":{\"e\":true}}",
+          "captura": "escritorio-07-marcar-encontrado.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 8,
+          "slug": "recargar",
+          "titulo": "Recargar /mapa/ (?p= en URL)",
+          "estado": "FALLA",
+          "ms": 60471,
+          "notas": "",
+          "captura": "escritorio-08-recargar.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        },
+        {
+          "n": 9,
+          "slug": "rebuscar-marcado",
+          "titulo": "Buscar de nuevo y comprobar que sigue marcado",
+          "estado": "PASA",
+          "ms": 465,
+          "notas": "ficha=\"Cajero automático\" · botón=\"✓ Encontrado\" · url=?p=atm-001",
+          "captura": "escritorio-09-rebuscar-marcado.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 10,
+          "slug": "favorito",
+          "titulo": "Marcar favorito",
+          "estado": "PASA",
+          "ms": 112,
+          "notas": "botón=\"★ Favorito\" · ls={\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true}}},\"version\":1}",
+          "captura": "escritorio-10-favorito.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 11,
+          "slug": "nota",
+          "titulo": "Escribir nota",
+          "estado": "PASA",
+          "ms": 451,
+          "notas": "valor=\"nota QA T08: revisar en la pró\" · ls={\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08: revisar en la próxima sesión ✓\"}}},\"version\":1}",
+          "captura": "escritorio-11-nota.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 12,
+          "slug": "recargar-favorito-nota",
+          "titulo": "Recargar y comprobar favorito + nota tras buscar de nuevo",
+          "estado": "PASA",
+          "ms": 1322,
+          "notas": "favorito=\"★ Favorito\" · nota=\"nota QA T08: revisar en la próxima sesión ✓\"",
+          "captura": "escritorio-12-recargar-favorito-nota.png",
+          "lt": {
+            "n": 1,
+            "totalMs": 55,
+            "maxMs": 55
+          },
+          "error": null
+        },
+        {
+          "n": 13,
+          "slug": "volver-lista",
+          "titulo": "Volver a la lista de categorías",
+          "estado": "PASA",
+          "ms": 412,
+          "notas": "categorías=51 activas=6 · progreso=\"1 de 9305 encontrados0%\" · barra=width: 0%; · botón=\"Mi progreso (1 ★)\" · url=/mapa/",
+          "captura": "escritorio-13-volver-lista.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 14,
+          "slug": "activar-todas",
+          "titulo": "Filtros: 'Activar todas' (tiempo y respuesta de la UI)",
+          "estado": "PASA",
+          "ms": 119061,
+          "notas": "etiqueta 9.305 a los ?ms · 1er aviso sin 'Cargando' a los ?ms · ESTABLE (suma de clusters sin cambiar ~2s) a los 119051ms · latencia máx. UI=99ms · longtasks=1 (total 53ms, máx 53ms) · activas=51 · clusters=192 suma=9299 (esperado 9305) · ficheros de puntos pedidos=45 · chip=\"Mostrando 9305 puntos\"",
+          "captura": "escritorio-14-activar-todas.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 15,
+          "slug": "desactivar-todas",
+          "titulo": "Filtros: 'Desactivar todas'",
+          "estado": "PASA",
+          "ms": 433,
+          "notas": "chip \"0 puntos\" + clusters=0 a los 116ms · latencia máx UI=4ms · longtasks=1 (total 59ms, máx 59ms) · chip=\"Mostrando 0 puntos\" · activas=0",
+          "captura": "escritorio-15-desactivar-todas.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 16,
+          "slug": "solo-categoria",
+          "titulo": "Filtro 'Solo' de una categoría (Tiendas y servicios, 559)",
+          "estado": "PASA",
+          "ms": 555,
+          "notas": "tras 'Solo': chip=\"Mostrando 559 puntos\" · categorías activas=[\"Tiendas y servicios\"] (1) · botones 'Solo' visibles=1 · clusters=52 suma=541 · 448ms",
+          "captura": "escritorio-16-solo-categoria.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 17,
+          "slug": "solo-no-encontrados",
+          "titulo": "Checkbox 'Solo no encontrados' con un punto ya marcado",
+          "estado": "FALLA",
+          "ms": 5265,
+          "notas": "clusters sum antes=541 (52 clusters) · con filtro=541 (52) en ?ms · al desmarcar=541 · chip=\"Mostrando 559 puntos\" · excluido el marcado=false",
+          "captura": "escritorio-17-solo-no-encontrados.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 18,
+          "slug": "modal-progreso",
+          "titulo": "Abrir 'Mi progreso'",
+          "estado": "PASA",
+          "ms": 68,
+          "notas": "modal=\"Mi progreso Tu progreso se guarda solo en este dispositivo (sin cuentas ni servidores). Exporta un archivo para llevarlo a otro navegador o teléfono. 1 encontrados · 1 favoritos Exportar archivo Importar archivo Borrar t\" · patrones login en modal=[]",
+          "captura": "escritorio-18-modal-progreso.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 19,
+          "slug": "exportar",
+          "titulo": "Exportar archivo (gtall6-progreso.json)",
+          "estado": "PASA",
+          "ms": 519,
+          "notas": "archivo=\"gtall6-progreso.json\" en 57ms · validación JSON={\"ok\":true,\"clave\":\"atm-001\",\"entrada\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08: revisar en la próxima sesión ✓\"},\"n\":1,\"exportado\":\"2026-12-18T05:39:57.308Z\"} · aviso modal contiene 'exportado'=true",
+          "captura": "escritorio-19-exportar.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 20,
+          "slug": "borrar-todo",
+          "titulo": "Borrar todo (confirm aceptado)",
+          "estado": "PASA",
+          "ms": 680,
+          "notas": "confirm=[{\"step\":20,\"tipo\":\"confirm\",\"mensaje\":\"¿Borrar todo tu progreso (encontrados, favoritos y notas) de este dispositivo?\"}] · modal=\"Mi progreso Tu progreso se guarda solo en este dispositivo (sin cuentas ni servidores). Exporta un archivo para llevarlo a otro navegador o teléfono. 0 encontrados · 0 favoritos Exportar archivo Impor\" · ls={\"state\":{\"puntos\":{}},\"version\":1}",
+          "captura": "escritorio-20-borrar-todo.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 21,
+          "slug": "importar",
+          "titulo": "Importar el archivo exportado",
+          "estado": "PASA",
+          "ms": 46,
+          "notas": "aviso=\"Importados 1 puntos con progreso.\" en 41ms · modal=\"Mi progreso Tu progreso se guarda solo en este dispositivo (sin cuentas ni servidores). Exporta un archivo para llevarlo a otro navegador o teléfono. 1 encontrados · 1 favoritos Ex\" · ls={\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08: revisar en la próxima sesión ✓\"}}},\"version\":1}",
+          "captura": "escritorio-21-importar.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 22,
+          "slug": "cerrar-y-recargar",
+          "titulo": "Cerrar modal y recargar: el progreso importado persiste",
+          "estado": "FALLA",
+          "ms": 1202,
+          "notas": "antes=\"1 de 9305 encontrados0%\" · tras recarga=\"1 de 9305 encontrados0%\" · botón=\"Mi progreso (1 ★)\" · ls={\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08: revisar en la próxima sesión ✓\"}}},\"version\":1}",
+          "captura": "escritorio-22-cerrar-y-recargar.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 23,
+          "slug": "enlace-directo",
+          "titulo": "Enlace directo /mapa/?p=clothing-001",
+          "estado": "FALLA",
+          "ms": 90508,
+          "notas": "",
+          "captura": "escritorio-23-enlace-directo.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": "page.waitForFunction: Timeout 90000ms exceeded."
+        },
+        {
+          "n": 24,
+          "slug": "nav-guias",
+          "titulo": "Header → Guías",
+          "estado": "PASA",
+          "ms": 95,
+          "notas": "guías=3 · [\"Primeros pasos en Leonida: por dónde empezar en GTA VI\",\"Cómo ganar dinero en GTA 6: principios y lo que aún está por confirmar\",\"Coleccionables y el 100 % en GTA 6: por dónde empezar\"] · scrollW=1280/1280",
+          "captura": "escritorio-24-nav-guias.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 25,
+          "slug": "abrir-guia",
+          "titulo": "Abrir una guía: contenido y fuentes visibles",
+          "estado": "PASA",
+          "ms": 105,
+          "notas": "h1=\"Primeros pasos en Leonida: por dónde empezar en GT\" · secciones h2=7 · párrafos=10 · fuentes=5 (Rockstar Games — Grand Theft Auto VI: Out Now | Rockstar Games — Grand Theft Auto VI (sitio oficial)) · url=/guias/primeros-pasos-en-leonida/ · scrollW=1280/1280",
+          "captura": "escritorio-25-abrir-guia.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 26,
+          "slug": "nav-historia",
+          "titulo": "Header → Historia",
+          "estado": "PASA",
+          "ms": 47,
+          "notas": "piezas=2 · [\"Leonida y Vice City: el escenario donde ocurre GTA VI\",\"Jason, Lucía y la trama de GTA VI: lo que está confirmado\"]",
+          "captura": "escritorio-26-nav-historia.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 27,
+          "slug": "historia-spoilers",
+          "titulo": "Abrir la pieza con spoilers: aviso visible",
+          "estado": "PASA",
+          "ms": 74,
+          "notas": "h1=\"Jason, Lucía y la trama de GTA VI: lo que est\" · aviso (top=452, visible=true)=\"Aviso: esta pieza habla de la trama de GTA VI. Sigue leyendo solo si quieres spoilers.\" · chips=\"3 min de lectura | Publicado: 2026-12-17 | Contiene spoilers\" · fuentes=4",
+          "captura": "escritorio-27-historia-spoilers.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 28,
+          "slug": "nav-acerca",
+          "titulo": "Header → Acerca",
+          "estado": "PASA",
+          "ms": 267,
+          "notas": "h1=\"Sobre GTAll6\" · \"no está afiliada\"=true · \"Open GTA 6 Map\"=true · scrollW=1280/1280",
+          "captura": "escritorio-28-nav-acerca.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        },
+        {
+          "n": 29,
+          "slug": "nav-mapa-vuelta",
+          "titulo": "Header → Mapa: el mapa sigue funcionando y el progreso sigue",
+          "estado": "PASA",
+          "ms": 121,
+          "notas": "mapa listo en 119ms desde el clic · progreso=\"1 de 9305 encontrados0%\"",
+          "captura": "escritorio-29-nav-mapa-vuelta.png",
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "error": null
+        }
+      ],
+      "obs": {
+        "homeH1": "El mapa de GTA 6 en español, abierto y sin registro.",
+        "homeCargaMs": 77,
+        "homeOverflow": {
+          "sw": 1280,
+          "cw": 1280,
+          "bw": 1280,
+          "iw": 1280,
+          "ih": 800,
+          "sh": 2287
+        },
+        "mapaDesdeClicMs": null,
+        "mapaInfo": {
+          "canvas": 1,
+          "kinds": 51,
+          "activos": 5,
+          "clusters": {
+            "n": 37,
+            "labels": [
+              "8",
+              "4",
+              "2",
+              "10",
+              "41",
+              "58",
+              "40",
+              "78",
+              "47",
+              "83",
+              "176",
+              "48",
+              "47",
+              "27",
+              "45",
+              "110",
+              "50",
+              "19",
+              "74",
+              "71",
+              "31",
+              "30",
+              "22",
+              "12",
+              "13",
+              "24",
+              "7",
+              "4",
+              "7",
+              "27",
+              "15",
+              "14",
+              "6",
+              "5",
+              "4",
+              "2",
+              "2"
+            ],
+            "sum": 1263
+          },
+          "mostrando": [
+            "Mostrando 1265 puntos"
+          ],
+          "titulo": "Mapa de Leonida",
+          "asa": "Puntos (9305) · 0 encontrados",
+          "asaDisplay": "none"
+        },
+        "mapaBytes": 0,
+        "mapaReqs": 0,
+        "scanMapa": {
+          "found": [],
+          "pw": 0,
+          "forms": 0,
+          "clickables": []
+        },
+        "buscarMs": 92,
+        "resCount": 24,
+        "resTop": [
+          "Cajero automáticoTiendas y servicios · Port Gellhorn",
+          "Cajero automáticoTiendas y servicios · Port Gellhorn",
+          "Cajero automáticoTiendas y servicios · Port Gellhorn",
+          "Cajero automáticoTiendas y servicios · Port Gellhorn"
+        ],
+        "ficha": {
+          "nombre": "Cajero automático",
+          "tipo": "🛍 Tiendas y servicios",
+          "zona": "Cajero automático · Port Gellhorn",
+          "desc": "(sin descripción)",
+          "fuente": "Punto atm-001 · colaboración comunitaria de Open GTA 6 Map (CC BY 4.0).",
+          "url": "/mapa/?p=atm-001",
+          "botones": [
+            "Marcar encontrado",
+            "☆ Favorito"
+          ],
+          "tieneTextarea": true
+        },
+        "fichaMs": 94,
+        "lsTrasMarcar": "{\"state\":{\"puntos\":{\"atm-001\":{\"e\":true}}},\"version\":1}",
+        "lsTrasNota": "{\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08: revisar en la próxima sesión ✓\"}}},\"version\":1}",
+        "trasVolver": {
+          "kinds": 51,
+          "activos": 6,
+          "progreso": "1 de 9305 encontrados0%",
+          "barra": "width: 0%;",
+          "url": "/mapa/",
+          "miProgreso": "Mi progreso (1 ★)"
+        },
+        "activarTodas": {
+          "tEtiqueta": null,
+          "tListo": null,
+          "tEstable": 119051,
+          "maxLag": 99,
+          "lt": {
+            "n": 1,
+            "totalMs": 53,
+            "maxMs": 53
+          },
+          "clusters": 192,
+          "suma": 9299,
+          "reqs": 45,
+          "chip": [
+            "Mostrando 9305 puntos"
+          ]
+        },
+        "desactivarTodas": {
+          "tListo": 116,
+          "maxLag": 4,
+          "lt": {
+            "n": 1,
+            "totalMs": 59,
+            "maxMs": 59
+          },
+          "chip": "Mostrando 0 puntos"
+        },
+        "solo": {
+          "chip": "Mostrando 559 puntos",
+          "activos": [
+            "Tiendas y servicios"
+          ],
+          "suma": 541,
+          "n": 52
+        },
+        "soloNoEncontrados": {
+          "antes": {
+            "n": 52,
+            "labels": [
+              "5",
+              "7",
+              "3",
+              "3",
+              "2",
+              "3",
+              "2",
+              "3",
+              "20",
+              "7",
+              "4",
+              "2",
+              "7",
+              "15",
+              "3",
+              "5",
+              "2",
+              "8",
+              "17",
+              "23",
+              "11",
+              "7",
+              "8",
+              "2",
+              "13",
+              "4",
+              "3",
+              "11",
+              "19",
+              "3",
+              "4",
+              "3",
+              "2",
+              "4",
+              "2",
+              "3",
+              "4",
+              "6",
+              "40",
+              "34",
+              "4",
+              "15",
+              "14",
+              "24",
+              "16",
+              "29",
+              "2",
+              "4",
+              "15",
+              "10",
+              "47",
+              "37"
+            ],
+            "sum": 541
+          },
+          "despues": {
+            "n": 52,
+            "labels": [
+              "5",
+              "7",
+              "3",
+              "3",
+              "2",
+              "3",
+              "2",
+              "3",
+              "20",
+              "7",
+              "4",
+              "2",
+              "7",
+              "15",
+              "3",
+              "5",
+              "2",
+              "8",
+              "17",
+              "23",
+              "11",
+              "7",
+              "8",
+              "2",
+              "13",
+              "4",
+              "3",
+              "11",
+              "19",
+              "3",
+              "4",
+              "3",
+              "2",
+              "4",
+              "2",
+              "3",
+              "4",
+              "6",
+              "40",
+              "34",
+              "4",
+              "15",
+              "14",
+              "24",
+              "16",
+              "29",
+              "2",
+              "4",
+              "15",
+              "10",
+              "47",
+              "37"
+            ],
+            "sum": 541
+          },
+          "tras": {
+            "n": 52,
+            "labels": [
+              "5",
+              "7",
+              "3",
+              "3",
+              "2",
+              "3",
+              "2",
+              "3",
+              "20",
+              "7",
+              "4",
+              "2",
+              "7",
+              "15",
+              "3",
+              "5",
+              "2",
+              "8",
+              "17",
+              "23",
+              "11",
+              "7",
+              "8",
+              "2",
+              "13",
+              "4",
+              "3",
+              "11",
+              "19",
+              "3",
+              "4",
+              "3",
+              "2",
+              "4",
+              "2",
+              "3",
+              "4",
+              "6",
+              "40",
+              "34",
+              "4",
+              "15",
+              "14",
+              "24",
+              "16",
+              "29",
+              "2",
+              "4",
+              "15",
+              "10",
+              "47",
+              "37"
+            ],
+            "sum": 541
+          },
+          "tCambio": null,
+          "chip": "Mostrando 559 puntos"
+        },
+        "exportacion": {
+          "nombre": "gtall6-progreso.json",
+          "val": {
+            "ok": true,
+            "clave": "atm-001",
+            "entrada": {
+              "e": true,
+              "f": true,
+              "n": "nota QA T08: revisar en la próxima sesión ✓"
+            },
+            "n": 1,
+            "exportado": "2026-12-18T05:39:57.308Z"
+          },
+          "archivo": "C:\\HelixCore\\projects\\equipo\\gta6\\evidencia\\T08\\gtall6-progreso-escritorio.json"
+        },
+        "borrar": {
+          "dialogs": [
+            {
+              "step": 20,
+              "tipo": "confirm",
+              "mensaje": "¿Borrar todo tu progreso (encontrados, favoritos y notas) de este dispositivo?"
+            }
+          ],
+          "ls": "{\"state\":{\"puntos\":{}},\"version\":1}"
+        },
+        "importar": {
+          "ms": 41,
+          "ls": "{\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08: revisar en la próxima sesión ✓\"}}},\"version\":1}"
+        },
+        "trasImportarRecarga": {
+          "progreso": "1 de 9305 encontrados0%",
+          "miProgreso": "Mi progreso (1 ★)",
+          "ficha": false,
+          "ls": "{\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08: revisar en la próxima sesión ✓\"}}},\"version\":1}"
+        },
+        "nombrePunto": "Cajero automático",
+        "exportPath": "C:\\HelixCore\\projects\\equipo\\gta6\\evidencia\\T08\\gtall6-progreso-escritorio.json"
+      }
+    },
+    "movil": {
+      "pref": "movil",
+      "vista": "375x812",
+      "step": 28,
+      "console": [],
+      "pageerrors": [
+        {
+          "step": 23,
+          "texto": "Cannot read properties of undefined (reading 'save')"
+        }
+      ],
+      "http": [],
+      "failed": [],
+      "dialogs": [
+        {
+          "step": 19,
+          "tipo": "confirm",
+          "mensaje": "¿Borrar todo tu progreso (encontrados, favoritos y notas) de este dispositivo?"
+        }
+      ],
+      "bytesByStep": {
+        "1": 151164,
+        "2": 323265,
+        "7": -262,
+        "8": -262,
+        "13": -11790,
+        "21": -3831,
+        "22": -4205,
+        "23": -219,
+        "24": -219,
+        "25": -219,
+        "26": -219,
+        "27": -219,
+        "28": -406
+      },
+      "reqByStep": {
+        "1": 8,
+        "2": 12,
+        "7": 1,
+        "8": 1,
+        "13": 45,
+        "21": 19,
+        "22": 21,
+        "23": 1,
+        "24": 1,
+        "25": 1,
+        "26": 1,
+        "27": 1,
+        "28": 2
+      },
+      "puntosReqByStep": {
+        "2": 5,
+        "8": 1,
+        "13": 45,
+        "21": 5,
+        "22": 6
+      },
+      "pasos": [
+        {
+          "n": 1,
+          "slug": "home",
+          "titulo": "Home carga (375×812)",
+          "estado": "PASA",
+          "ms": 394,
+          "notas": "h1=\"El mapa de GTA 6 en español, abierto y sin registr\" · carga=135ms · scrollW=375/375 · patrones login=[] · botones=[{\"t\":\"Abrir el mapa interactivo\",\"w\":222,\"r\":242,\"l\":20,\"bottom\":561},{\"t\":\"Ver las guías\",\"w\":130,\"r\":150,\"l\":20,\"bottom\":622}] · nav=[{\"t\":\"Mapa\",\"l\":113,\"r\":166,\"w\":53},{\"t\":\"Guías\",\"l\":170,\"r\":222,\"w\":52},{\"t\":\"Historia\",\"l\":226,\"r\":292,\"w\":66},{\"t\":\"Acerca\",\"l\":296,\"r\":355,\"w\":59}] · logo={\"r\":84,\"w\":64}",
+          "captura": "movil-01-home.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 2,
+          "slug": "home-clic-mapa",
+          "titulo": "Clic en 'Abrir el mapa interactivo'",
+          "estado": "PASA",
+          "ms": 414,
+          "notas": "URL=/mapa/ · nav=414ms",
+          "captura": "movil-02-home-clic-mapa.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 3,
+          "slug": "mapa-carga",
+          "titulo": "Mapa listo en móvil (panel colapsado)",
+          "estado": "PASA",
+          "ms": 226,
+          "notas": "desde clic=729ms · canvas=1 · cat=51 (activas 5) · panel abierto=false · asa=\"Puntos (9305) · 0 encontrados\" aria=false · Mostrando 1265 puntos · clusters =32 suma=1264 · scrollW=375/375 · bodyH=1082/812",
+          "captura": "movil-03-mapa-carga.png",
+          "error": null,
+          "lt": {
+            "n": 1,
+            "totalMs": 68,
+            "maxMs": 68
+          }
+        },
+        {
+          "n": 4,
+          "slug": "panel-colapsado",
+          "titulo": "Panel colapsado: qué queda visible/tapado en la franja inferior",
+          "estado": "PASA",
+          "ms": 6,
+          "notas": "geometría={\"panel\":{\"top\":708,\"h\":633},\"asa\":{\"top\":709,\"bottom\":754,\"h\":45},\"h1\":{\"top\":755,\"bottom\":775},\"input\":{\"top\":808,\"bottom\":855,\"h\":47},\"att\":{\"top\":682,\"bottom\":700,\"left\":130,\"right\":375},\"zoom\":{\"top\":66,\"bottom\":136,\"left\":10}} · probe={\".panel\":\"708..1341 (h=633, visH=104, hit=self)\",\".panel-asa\":\"709..754 (h=45, visH=45, hit=self)\",\".panel-titulo h1\":\"755..775 (h=19, visH=19, hit=self)\",\".panel-credito\":\"779..798 (h=19, visH=19, hit=self)\",\"#buscador-mapa\":\"808..855 (h=47, visH=4, hit=self)\",\".panel-cuerpo\":\"866..1341 (h=476, visH=0, hit=input.)\",\".leaflet-control-zoom\":\"66..136 (h=70, visH=70, hit=self)\",\".leaflet-control-attribution\":\"682..700 (h=18, visH=18, hit=self)\",\".ficha\":\"ausente\",\"#nota-punto\":\"ausente\",\".ficha-acciones\":\"ausente\",\".buscador-resultados\":\"ausente\",\"sw\":\"375/375\"}",
+          "captura": "movil-04-panel-colapsado.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 5,
+          "slug": "sin-login",
+          "titulo": "Sin login: barrido de textos de cuenta en /mapa/ (móvil)",
+          "estado": "PASA",
+          "ms": 3,
+          "notas": "patrones=[] · clickables=[] · pw=0 · forms=0",
+          "captura": "movil-05-sin-login.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 6,
+          "slug": "abrir-panel-asa",
+          "titulo": "Abrir el panel con el asa",
+          "estado": "PASA",
+          "ms": 521,
+          "notas": "asa en y=709 h=45 · abierto=true en 516ms · asa=\"Contraer\" aria=true · panelTop=179 h=633 · scroll cuerpo=2454/476 · filas visibles=6/55",
+          "captura": "movil-06-abrir-panel-asa.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 7,
+          "slug": "buscar-cajero",
+          "titulo": "Buscar 'cajero' en el buscador (móvil)",
+          "estado": "PASA",
+          "ms": 124,
+          "notas": "resultados=24 en 109ms · lista y=332..652 (vh=812) · primeros: \"Cajero automáticoTiendas y servicios · Port Gellhorn\" / \"Cajero automáticoTiendas y servicios · Port Gellhorn\" / \"Cajero automáticoTiendas y servicios · Port Gellhorn\" · probe lista={\"top\":332,\"bottom\":652,\"left\":16,\"right\":359,\"w\":343,\"h\":320,\"inVp\":true,\"centerHit\":\"self\",\"visibleH\":320}",
+          "captura": "movil-07-buscar-cajero.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 8,
+          "slug": "abrir-resultado",
+          "titulo": "Abrir el primer resultado → ficha (móvil)",
+          "estado": "PASA",
+          "ms": 533,
+          "notas": "ficha=\"Cajero automático\" en 116ms · tipo=\"🛍 Tiendas y servicios\" · zona=\"Cajero automático · Port Gellhorn\" · desc=\"(sin descripción)\" · botones=[\"Marcar encontrado\",\"☆ Favorito\"] · panelAbierto=true · url=/mapa/?p=atm-001 · ficha={\"top\":351,\"bottom\":658,\"left\":16,\"right\":359,\"w\":343,\"h\":308,\"inVp\":true,\"centerHit\":\"self\",\"visibleH\":308} · acciones={\"top\":490,\"bottom\":525,\"left\":16,\"right\":359,\"w\":343,\"h\":35,\"inVp\":true,\"centerHit\":\"self\",\"visibleH\":35} · nota={\"top\":535,\"bottom\":609,\"left\":16,\"right\":359,\"w\":343,\"h\":74,\"inVp\":true,\"centerHit\":\"self\",\"visibleH\":74}",
+          "captura": "movil-08-abrir-resultado.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 9,
+          "slug": "marcar-favorito",
+          "titulo": "Marcar encontrado y favorito (móvil)",
+          "estado": "PASA",
+          "ms": 143,
+          "notas": "botones=\"✓ Encontrado\" / \"★ Favorito\" en 143ms · ls={\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true}}},\"version\":1}",
+          "captura": "movil-09-marcar-favorito.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 10,
+          "slug": "nota",
+          "titulo": "Escribir nota (móvil, ¿hay que hacer scroll?)",
+          "estado": "PASA",
+          "ms": 389,
+          "notas": "antes de tocar: textarea 535..609 inVp=true scroll=0 · tras tocar: 535..609 scroll=0 · valor=\"nota QA T08 móvil ✓\" · ls={\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08 móvil ✓\"}}},\"version\":1}",
+          "captura": "movil-10-nota.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 11,
+          "slug": "cerrar-panel-asa",
+          "titulo": "Cerrar panel con el asa: el mapa queda usable",
+          "estado": "PASA",
+          "ms": 1347,
+          "notas": "asa en y=180 · abierto=false · asa=\"Puntos (9305) · 1 encontrados\" · panelTop=708 · fichaVisible(colapsado)=false · zoom tap en (28,84) cambió el mapa=false · probe={\".panel\":\"708..1341 (h=633, visH=104, hit=self)\",\".panel-asa\":\"709..754 (h=45, visH=45, hit=self)\",\".panel-titulo h1\":\"755..775 (h=19, visH=19, hit=self)\",\".panel-credito\":\"779..798 (h=19, visH=19, hit=self)\",\"#buscador-mapa\":\"808..855 (h=47, visH=4, hit=self)\",\".panel-cuerpo\":\"866..1341 (h=476, visH=0, hit=input.)\",\".leaflet-control-zoom\":\"66..136 (h=70, visH=70, hit=self)\",\".leaflet-control-attribution\":\"682..700 (h=18, visH=18, hit=self)\",\".ficha\":\"880..1188 (h=308, visH=0, hit=input.)\",\"#nota-punto\":\"1065..1139 (h=74, visH=0, hit=input.)\",\".ficha-acciones\":\"1019..1054 (h=35, visH=0, hit=input.)\",\".buscador-resultados\":\"ausente\",\"sw\":\"375/375\"}",
+          "captura": "movil-11-cerrar-panel-asa.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 12,
+          "slug": "reabrir-panel",
+          "titulo": "Reabrir panel y volver a la lista",
+          "estado": "PASA",
+          "ms": 808,
+          "notas": "ficha previa=1 · categorías=51 activas=6 · progreso=\"1 de 9305 encontrados0%\" · \"Mi progreso (1 ★)\" · abierto=true",
+          "captura": "movil-12-reabrir-panel.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 13,
+          "slug": "activar-todas",
+          "titulo": "Filtros móvil: 'Activar todas'",
+          "estado": "PASA",
+          "ms": 118548,
+          "notas": "etiqueta 9.305 a los ?ms · 1er aviso sin 'Cargando' a los ?ms · ESTABLE a los 118542ms · latencia máx UI=88ms · longtasks=0 (total 0ms, máx 0ms) · activas=51 · clusters=64 suma=2890 (esperado 9305) · ficheros pedidos=45 · chip=\"Mostrando 9305 puntos\"",
+          "captura": "movil-13-activar-todas.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 14,
+          "slug": "desactivar-todas",
+          "titulo": "Filtros móvil: 'Desactivar todas'",
+          "estado": "PASA",
+          "ms": 447,
+          "notas": "chip 0 puntos + clusters 0 a los 124ms · latencia máx UI=3ms · longtasks=0 (0ms, máx 0ms) · chip=\"Mostrando 0 puntos\" · activas=0",
+          "captura": "movil-14-desactivar-todas.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 15,
+          "slug": "solo-categoria",
+          "titulo": "Filtro 'Solo' de 'Tiendas y servicios' (móvil)",
+          "estado": "PASA",
+          "ms": 767,
+          "notas": "botón 'Solo' en x=304..353 y=560 (vw=375) · chip=\"Mostrando 559 puntos\" · activas=[\"Tiendas y servicios\"] · clusters suma=97 · 564ms",
+          "captura": "movil-15-solo-categoria.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 16,
+          "slug": "solo-no-encontrados",
+          "titulo": "Checkbox 'Solo no encontrados' con un punto marcado (móvil)",
+          "estado": "FALLA",
+          "ms": 5261,
+          "notas": "sum antes=97 (16) · con filtro=97 (16) en ?ms · al desmarcar=97 · excluido=false",
+          "captura": "movil-16-solo-no-encontrados.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 17,
+          "slug": "modal-progreso",
+          "titulo": "Abrir 'Mi progreso' (móvil)",
+          "estado": "PASA",
+          "ms": 436,
+          "notas": "modal={\"top\":236,\"bottom\":576,\"left\":16,\"right\":359} · botones=[{\"t\":\"Exportar archivo\",\"top\":426,\"bottom\":461,\"left\":37,\"right\":167},{\"t\":\"Importar archivo\",\"top\":426,\"bottom\":461,\"left\":175,\"right\":307},{\"t\":\"Borrar todo\",\"top\":469,\"bottom\":504,\"left\":37,\"right\":136},{\"t\":\"Cerrar\",\"top\":520,\"bottom\":555,\"left\":37,\"right\":102}] · vw=375 vh=812 sw=375 · texto=\"Mi progreso Tu progreso se guarda solo en este dispositivo (sin cuentas ni servidores). Exporta un archivo para llevarlo a otro navegador o teléfono. 1 encontrados · 1 favoritos Exportar archivo Importar archivo Borrar t\" · login=[]",
+          "captura": "movil-17-modal-progreso.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 18,
+          "slug": "exportar",
+          "titulo": "Exportar archivo (móvil)",
+          "estado": "PASA",
+          "ms": 464,
+          "notas": "archivo=\"gtall6-progreso.json\" en 51ms · JSON={\"ok\":true,\"clave\":\"atm-001\",\"entrada\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08 móvil ✓\"},\"n\":1} · aviso exportado=true · modal=\"Mi progreso Tu progreso se guarda solo en este dispositivo (sin cuentas ni servidores). Exporta un archivo para llevarlo a otro navegador o teléfono. 1 encontrados · 1 fa\"",
+          "captura": "movil-18-exportar.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 19,
+          "slug": "borrar-todo",
+          "titulo": "Borrar todo (confirm aceptado, móvil)",
+          "estado": "PASA",
+          "ms": 816,
+          "notas": "confirm=[{\"step\":19,\"tipo\":\"confirm\",\"mensaje\":\"¿Borrar todo tu progreso (encontrados, favoritos y notas) de este dispositivo?\"}] · modal=\"Mi progreso Tu progreso se guarda solo en este dispositivo (sin cuentas ni servidores). Exporta un archivo para llevarlo a otro navegador o teléfono. 0 encontrados · 0 fa\" · ls={\"state\":{\"puntos\":{}},\"version\":1}",
+          "captura": "movil-19-borrar-todo.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 20,
+          "slug": "importar",
+          "titulo": "Importar archivo exportado (móvil)",
+          "estado": "PASA",
+          "ms": 41,
+          "notas": "aviso=\"Importados 1 puntos con progreso.\" en 37ms · ls={\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08 móvil ✓\"}}},\"version\":1}",
+          "captura": "movil-20-importar.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 21,
+          "slug": "cerrar-y-recargar",
+          "titulo": "Cerrar modal y recargar: progreso persiste (móvil)",
+          "estado": "FALLA",
+          "ms": 1556,
+          "notas": "antes=\"1 de 9305 encontrados0%\" · recarga 1117ms · tras recargar=\"1 de 9305 encontrados0%\" · abierto=false · asa=\"Puntos (9305) · 1 encontrados\" · ls={\"state\":{\"puntos\":{\"atm-001\":{\"e\":true,\"f\":true,\"n\":\"nota QA T08 móvil ✓\"}}},\"version\":1}",
+          "captura": "movil-21-cerrar-y-recargar.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 22,
+          "slug": "enlace-directo",
+          "titulo": "Enlace directo /mapa/?p=clothing-001 (móvil)",
+          "estado": "PASA",
+          "ms": 988,
+          "notas": "ficha=\"Stock 305\" en 985ms · url=/mapa/?p=clothing-001 · panel abierto=true (top=179, mapa visible=123px) · h2 y=426..451",
+          "captura": "movil-22-enlace-directo.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 23,
+          "slug": "nav-guias",
+          "titulo": "Header → Guías (móvil)",
+          "estado": "PASA",
+          "ms": 129,
+          "notas": "guías=3 · scrollW=375/375 · header={\"items\":[{\"t\":\"GTAll6 mapa · guías · historia\",\"l\":20,\"r\":84,\"top\":11,\"bottom\":44},{\"t\":\"MapaGuíasHistoriaAcerca\",\"l\":113,\"r\":355,\"top\":10,\"bottom\":45}],\"nav\":[{\"t\":\"Mapa\",\"l\":113,\"r\":166,\"w\":53,\"h\":35},{\"t\":\"Guías\",\"l\":170,\"r\":222,\"w\":52,\"h\":35},{\"t\":\"Historia\",\"l\":226,\"r\":292,\"w\":66,\"h\":35},{\"t\":\"Acerca\",\"l\":296,\"r\":355,\"w\":59,\"h\":35}],\"vw\":375,\"headerH\":56}",
+          "captura": "movil-23-nav-guias.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 24,
+          "slug": "abrir-guia",
+          "titulo": "Abrir una guía (contenido y fuentes, móvil)",
+          "estado": "PASA",
+          "ms": 117,
+          "notas": "h1=\"Primeros pasos en Leonida: por dónde empezar \" · h2=7 · párrafos=10 · fuentes=5 · url=/guias/primeros-pasos-en-leonida/ · scrollW=375/375",
+          "captura": "movil-24-abrir-guia.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 25,
+          "slug": "nav-historia",
+          "titulo": "Header → Historia (móvil)",
+          "estado": "PASA",
+          "ms": 75,
+          "notas": "piezas=2",
+          "captura": "movil-25-nav-historia.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 26,
+          "slug": "historia-spoilers",
+          "titulo": "Pieza con spoilers: aviso visible (móvil)",
+          "estado": "PASA",
+          "ms": 89,
+          "notas": "h1=\"Jason, Lucía y la trama de GTA VI: lo qu\" · aviso top=543 visible=true · fuentes=4 · scrollW=375/375",
+          "captura": "movil-26-historia-spoilers.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 27,
+          "slug": "nav-acerca",
+          "titulo": "Header → Acerca (móvil)",
+          "estado": "PASA",
+          "ms": 282,
+          "notas": "h1=\"Sobre GTAll6\" · afiliación=true · Open GTA 6 Map=true · scrollW=375/375",
+          "captura": "movil-27-nav-acerca.png",
+          "error": null,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        {
+          "n": 28,
+          "slug": "nav-mapa-vuelta",
+          "titulo": "Header → Mapa (móvil): mapa usable tras la ronda",
+          "estado": "PASA",
+          "ms": 212,
+          "notas": "mapa listo en 207ms · progreso visible=\"1 de 9305 encontrados0%\"",
+          "captura": "movil-28-nav-mapa-vuelta.png",
+          "error": null,
+          "lt": {
+            "n": 1,
+            "totalMs": 62,
+            "maxMs": 62
+          }
+        }
+      ],
+      "obs": {
+        "homeCargaMs": 135,
+        "homeHeroMovil": {
+          "botones": [
+            {
+              "t": "Abrir el mapa interactivo",
+              "w": 222,
+              "r": 242,
+              "l": 20,
+              "bottom": 561
+            },
+            {
+              "t": "Ver las guías",
+              "w": 130,
+              "r": 150,
+              "l": 20,
+              "bottom": 622
+            }
+          ],
+          "nav": [
+            {
+              "t": "Mapa",
+              "l": 113,
+              "r": 166,
+              "w": 53
+            },
+            {
+              "t": "Guías",
+              "l": 170,
+              "r": 222,
+              "w": 52
+            },
+            {
+              "t": "Historia",
+              "l": 226,
+              "r": 292,
+              "w": 66
+            },
+            {
+              "t": "Acerca",
+              "l": 296,
+              "r": 355,
+              "w": 59
+            }
+          ],
+          "logo": {
+            "r": 84,
+            "w": 64
+          },
+          "vw": 375
+        },
+        "mapaDesdeClicMs": 729,
+        "mapaMovil": {
+          "canvas": 1,
+          "kinds": 51,
+          "activos": 5,
+          "panelAbierto": false,
+          "asa": "Puntos (9305) · 0 encontrados",
+          "asaAria": "false",
+          "chips": [
+            "Mostrando 1265 puntos"
+          ],
+          "scrollW": 375,
+          "cw": 375,
+          "bodyH": 1082,
+          "vh": 812
+        },
+        "panelColapsado": {
+          ".panel": "708..1341 (h=633, visH=104, hit=self)",
+          ".panel-asa": "709..754 (h=45, visH=45, hit=self)",
+          ".panel-titulo h1": "755..775 (h=19, visH=19, hit=self)",
+          ".panel-credito": "779..798 (h=19, visH=19, hit=self)",
+          "#buscador-mapa": "808..855 (h=47, visH=4, hit=self)",
+          ".panel-cuerpo": "866..1341 (h=476, visH=0, hit=input.)",
+          ".leaflet-control-zoom": "66..136 (h=70, visH=70, hit=self)",
+          ".leaflet-control-attribution": "682..700 (h=18, visH=18, hit=self)",
+          ".ficha": "ausente",
+          "#nota-punto": "ausente",
+          ".ficha-acciones": "ausente",
+          ".buscador-resultados": "ausente",
+          "sw": "375/375"
+        },
+        "mapaBytes": 0,
+        "panelColapsadoGeo": {
+          "panel": {
+            "top": 708,
+            "h": 633
+          },
+          "asa": {
+            "top": 709,
+            "bottom": 754,
+            "h": 45
+          },
+          "h1": {
+            "top": 755,
+            "bottom": 775
+          },
+          "input": {
+            "top": 808,
+            "bottom": 855,
+            "h": 47
+          },
+          "att": {
+            "top": 682,
+            "bottom": 700,
+            "left": 130,
+            "right": 375
+          },
+          "zoom": {
+            "top": 66,
+            "bottom": 136,
+            "left": 10
+          }
+        },
+        "scanMapa": {
+          "found": [],
+          "pw": 0,
+          "forms": 0,
+          "clickables": []
+        },
+        "panelAbierto": {
+          ".panel": "179..812 (h=633, visH=633, hit=self)",
+          ".panel-asa": "180..224 (h=45, visH=45, hit=self)",
+          ".panel-titulo h1": "226..245 (h=19, visH=19, hit=self)",
+          ".panel-credito": "249..269 (h=19, visH=19, hit=self)",
+          "#buscador-mapa": "278..326 (h=47, visH=47, hit=self)",
+          ".panel-cuerpo": "336..812 (h=476, visH=476, hit=self)",
+          ".leaflet-control-zoom": "66..136 (h=70, visH=70, hit=self)",
+          ".leaflet-control-attribution": "682..700 (h=18, visH=18, hit=self)",
+          ".ficha": "ausente",
+          "#nota-punto": "ausente",
+          ".ficha-acciones": "ausente",
+          ".buscador-resultados": "ausente",
+          "sw": "375/375"
+        },
+        "panelAbiertoInfo": {
+          "abierto": true,
+          "asa": "Contraer",
+          "aria": "true",
+          "panelTop": 179,
+          "panelH": 633,
+          "cuerpoScroll": 2454,
+          "cuerpoClient": 476,
+          "kindsVisibles": 6
+        },
+        "buscarMs": 109,
+        "resCount": 24,
+        "resBox": {
+          "x": 16,
+          "y": 332.140625,
+          "width": 343,
+          "height": 320
+        },
+        "fichaMovil": {
+          "nombre": "Cajero automático",
+          "tipo": "🛍 Tiendas y servicios",
+          "zona": "Cajero automático · Port Gellhorn",
+          "desc": "(sin descripción)",
+          "fuente": "Punto atm-001 · colaboración comunitaria de Open GTA 6 Map (CC BY 4.0).",
+          "url": "/mapa/?p=atm-001",
+          "abierto": true,
+          "botones": [
+            "Marcar encontrado",
+            "☆ Favorito"
+          ]
+        },
+        "fichaMs": 116,
+        "notaMovil": {
+          "before": {
+            "top": 535,
+            "bottom": 609,
+            "inVp": true,
+            "scrollTop": 0
+          },
+          "after": {
+            "top": 535,
+            "bottom": 609,
+            "scrollTop": 0
+          }
+        },
+        "trasCerrarPanel": {
+          "abierto": false,
+          "asa": "Puntos (9305) · 1 encontrados",
+          "fichaVisible": false,
+          "panelTop": 708,
+          "zoomOk": false,
+          "zoomError": null
+        },
+        "activarTodas": {
+          "tEtiqueta": null,
+          "tListo": null,
+          "tEstable": 118542,
+          "maxLag": 88,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          },
+          "clusters": 64,
+          "suma": 2890,
+          "reqs": 45
+        },
+        "desactivarTodas": {
+          "tListo": 124,
+          "maxLag": 3,
+          "lt": {
+            "n": 0,
+            "totalMs": 0,
+            "maxMs": 0
+          }
+        },
+        "modalMovil": {
+          "modal": {
+            "top": 236,
+            "bottom": 576,
+            "left": 16,
+            "right": 359
+          },
+          "btns": [
+            {
+              "t": "Exportar archivo",
+              "top": 426,
+              "bottom": 461,
+              "left": 37,
+              "right": 167
+            },
+            {
+              "t": "Importar archivo",
+              "top": 426,
+              "bottom": 461,
+              "left": 175,
+              "right": 307
+            },
+            {
+              "t": "Borrar todo",
+              "top": 469,
+              "bottom": 504,
+              "left": 37,
+              "right": 136
+            },
+            {
+              "t": "Cerrar",
+              "top": 520,
+              "bottom": 555,
+              "left": 37,
+              "right": 102
+            }
+          ],
+          "vw": 375,
+          "vh": 812,
+          "texto": "Mi progreso Tu progreso se guarda solo en este dispositivo (sin cuentas ni servidores). Exporta un archivo para llevarlo a otro navegador o teléfono. 1 encontrados · 1 favoritos Exportar archivo Importar archivo Borrar t",
+          "sw": 375
+        },
+        "enlaceDirectoMovil": {
+          "nombre": "Stock 305",
+          "url": "/mapa/?p=clothing-001",
+          "abierto": true,
+          "h2": {
+            "top": 426,
+            "bottom": 451
+          },
+          "panel": {
+            "top": 179,
+            "bottom": 812
+          },
+          "mapaVisiblePx": 123
+        },
+        "nombrePunto": "Cajero automático",
+        "exportPath": "C:\\HelixCore\\projects\\equipo\\gta6\\evidencia\\T08\\gtall6-progreso-movil.json"
+      }
+    }
+  },
+  "offline": {
+    "escritorio": {
+      "pref": "escritorio",
+      "pasos": [
+        {
+          "n": 1,
+          "slug": "visita-online",
+          "estado": "PASA",
+          "notas": "mapa listo · SW ready=true controller=true registros=1",
+          "error": null,
+          "captura": "escritorio-offline-01-visita-online.png",
+          "ms": 3161
+        },
+        {
+          "n": 2,
+          "slug": "recarga-online-con-sw",
+          "estado": "FALLA",
+          "notas": "",
+          "error": "page.waitForFunction: Timeout 30000ms exceeded.",
+          "captura": "escritorio-offline-02-recarga-online-con-sw.png",
+          "ms": 30485
+        },
+        {
+          "n": 3,
+          "slug": "recarga-offline",
+          "estado": "PASA",
+          "notas": "error de navegación=null · {\"titulo\":\"Mapa interactivo de Leonida · GTAll6\",\"url\":\"/mapa/?p=atm-001\",\"leaflet\":true,\"kinds\":0,\"clusters\":32,\"canvas\":2,\"chips\":[],\"bodyText\":\"Saltar al contenido GTAll6 MAPA · GUÍAS · HISTORIA Mapa Guías Historia Acerca Mapa de Leonida 9305 puntos · Open GTA 6 Map (CC BY 4.0) Buscar puntos por nombre \"}",
+          "error": null,
+          "captura": "escritorio-offline-03-recarga-offline.png",
+          "ms": 2063
+        },
+        {
+          "n": 4,
+          "slug": "buscar-offline",
+          "estado": "PASA",
+          "notas": "resultados=24 ok=true · {\"res\":0,\"ficha\":\"Cajero automático\",\"clusters\":32}",
+          "error": null,
+          "captura": "escritorio-offline-04-buscar-offline.png",
+          "ms": 142
+        },
+        {
+          "n": 5,
+          "slug": "navegar-guias-offline",
+          "estado": "PASA",
+          "notas": "error=null · {\"titulo\":\"Guías de GTA 6 en español · GTAll6\",\"h1\":\"Guías para Leonida\",\"tarjetas\":3,\"texto\":\"Saltar al contenido GTAll6 MAPA · GUÍAS · HISTORIA Mapa Guías Historia Acerca GUÍAS Guías para Leonida Explicaciones en \"}",
+          "error": null,
+          "captura": "escritorio-offline-05-navegar-guias-offline.png",
+          "ms": 552
+        }
+      ],
+      "console": [],
+      "pageerrors": [],
+      "http": [],
+      "failed": []
+    },
+    "movil": {
+      "pref": "movil",
+      "pasos": [
+        {
+          "n": 1,
+          "slug": "visita-online",
+          "estado": "PASA",
+          "notas": "mapa listo · SW ready=true controller=true registros=1",
+          "error": null,
+          "captura": "movil-offline-01-visita-online.png",
+          "ms": 2479
+        },
+        {
+          "n": 2,
+          "slug": "recarga-online-con-sw",
+          "estado": "FALLA",
+          "notas": "",
+          "error": "page.waitForFunction: Timeout 30000ms exceeded.",
+          "captura": "movil-offline-02-recarga-online-con-sw.png",
+          "ms": 30454
+        },
+        {
+          "n": 3,
+          "slug": "recarga-offline",
+          "estado": "PASA",
+          "notas": "error de navegación=null · {\"titulo\":\"Mapa interactivo de Leonida · GTAll6\",\"url\":\"/mapa/?p=atm-001\",\"leaflet\":true,\"kinds\":0,\"clusters\":32,\"canvas\":2,\"chips\":[],\"bodyText\":\"Saltar al contenido GTAll6 Mapa Guías Historia Acerca Contraer Mapa de Leonida 9305 puntos · Open GTA 6 Map (CC BY 4.0) Buscar puntos por nombre o zona ← Volver\"}",
+          "error": null,
+          "captura": "movil-offline-03-recarga-offline.png",
+          "ms": 2083
+        },
+        {
+          "n": 4,
+          "slug": "buscar-offline",
+          "estado": "PASA",
+          "notas": "resultados=24 ok=true · {\"res\":0,\"ficha\":\"Cajero automático\",\"clusters\":32}",
+          "error": null,
+          "captura": "movil-offline-04-buscar-offline.png",
+          "ms": 188
+        },
+        {
+          "n": 5,
+          "slug": "navegar-guias-offline",
+          "estado": "PASA",
+          "notas": "error=null · {\"titulo\":\"Guías de GTA 6 en español · GTAll6\",\"h1\":\"Guías para Leonida\",\"tarjetas\":3,\"texto\":\"Saltar al contenido GTAll6 Mapa Guías Historia Acerca GUÍAS Guías para Leonida Explicaciones en español, escritas por el\"}",
+          "error": null,
+          "captura": "movil-offline-05-navegar-guias-offline.png",
+          "ms": 582
+        }
+      ],
+      "console": [],
+      "pageerrors": [],
+      "http": [],
+      "failed": []
+    }
+  },
+  "buildFin": {
+    "sha256_12": "477a8bb7224e",
+    "mapa/index.html": {
+      "mtime": "2026-12-18T05:42:14.852Z",
+      "size": 11593
+    },
+    "index.html": {
+      "mtime": "2026-12-18T05:42:14.837Z",
+      "size": 22257
+    },
+    "sw.js": {
+      "mtime": "2026-12-18T05:37:38.781Z",
+      "size": 3033
+    },
+    "chunks": 10,
+    "ultimoChunkMtime": "2026-12-18T05:42:06.346Z"
+  },
+  "buildIgual": false
+}

@@ -1,0 +1,13 @@
+✖ 5 problems (0 errors, 5 warnings)
+
+$ tsc --noEmit
+   Start at  23:53:25
+   Duration  765ms (import 46%, tests 28%, transform 23%, worker 3%)
+
+{"ok":true,"tipos":55,"con_datos":51,"puntos":9305,"busqueda":9305}
+escrito C:\HelixCore\projects\equipo\gta6\public\geo\fondo.webp 173 KB
+  9 passed (1.8m) [ELIFECYCLE] Command failed with exit code 1.  <- corrida 1
+  9 passed (1.8m) [ELIFECYCLE] Command failed with exit code 1.  <- corrida 2
+  9 passed (1.8m) [ELIFECYCLE] Command failed with exit code 1.  <- corrida 3
+mapa {"performance":93,"accessibility":100,"best-practices":100,"seo":100,"agentic-browsing":100} 3.2 s Total size was 500 KiB
+capturas en evidencia/final
