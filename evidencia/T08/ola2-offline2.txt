@@ -1,0 +1,1 @@
+{"swReady":true,"cacheIncluye":{"busqueda":true,"shop":true,"indice":true},"totalCache":13,"offlineTrasBuscarOnline":{"ok":true,"n":24,"ficha":"Cajero automático","figura":1,"imgNatural":320},"pageerrors":[]}

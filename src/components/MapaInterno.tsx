@@ -31,6 +31,7 @@ export default function MapaInterno() {
   const [panelAbierto, setPanelAbierto] = useState(false);
   const [modalProgreso, setModalProgreso] = useState(false);
   const [mensaje, setMensaje] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
   const [cargandoKind, setCargandoKind] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
   const [dibujados, setDibujados] = useState(0);
@@ -584,6 +585,13 @@ export default function MapaInterno() {
   const tipoSel = seleccion?.tipo ?? null;
   const entrada = seleccionId ? progreso[seleccionId] : undefined;
 
+  const toastTimer = useRef<number | null>(null);
+  const mostrarToast = (texto: string) => {
+    setToast(texto);
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 3200);
+  };
+
   const compartir = async () => {
     if (typeof window === "undefined") return;
     const url = window.location.href;
@@ -593,10 +601,15 @@ export default function MapaInterno() {
         await navigator.share({ title: titulo, url });
         return;
       }
-      await navigator.clipboard.writeText(url);
-      setMensaje("Enlace copiado al portapapeles.");
     } catch {
-      /* el usuario canceló o el navegador no dio permiso de portapapeles */
+      // el usuario canceló el diálogo nativo: no hay nada que avisar
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      mostrarToast("Enlace copiado al portapapeles.");
+    } catch {
+      mostrarToast("No se pudo copiar. Copia la dirección desde la barra del navegador.");
     }
   };
 
@@ -724,19 +737,6 @@ export default function MapaInterno() {
                   {punto[6] ? ` · ${punto[6]}` : ""}
                 </p>
                 {punto[5] && <p className="ficha-desc">{punto[5]}</p>}
-                {punto[9] && (
-                  <figure className="ficha-imagen-caja">
-                    <img
-                      className="ficha-imagen"
-                      src={punto[9]}
-                      alt={`Captura de ${punto[3]}`}
-                      loading="lazy"
-                      decoding="async"
-                      width={640}
-                      height={360}
-                    />
-                  </figure>
-                )}
                 <div className="ficha-acciones">
                   <button
                     type="button"
@@ -918,6 +918,12 @@ export default function MapaInterno() {
           </button>
         </div>
       </div>
+
+      {toast && (
+        <div className="toast" role="status" aria-live="polite">
+          {toast}
+        </div>
+      )}
 
       {modalProgreso && (
         <div className="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-progreso">

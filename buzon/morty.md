@@ -1,13 +1,10 @@
-<!-- 20261218-001042 turno de morty (531.7s, HTTP 200) -->
+<!-- 20261218-002837 turno de morty (265.2s, HTTP 200) -->
 
-Veredicto: PASA CON DEFECTOS MENORES (build congelado sha e1c30ffe3a82, igual al inicio y al final; evidencia en evidencia/T08/REQA.md + reqa-*.png + reqa-resultados.json).
+Veredicto: PASA CON DEFECTOS MENORES (commit 755969e, local :3100 y público; escrito en evidencia/T08/OLA2.md, 27 archivos ola2-*).
 
-D1 "Activar todas" (clic → chip "Mostrando 9305 puntos" sin chip "Dibujando"):
-- Escritorio: 198 ms (herramienta tests/tools/medir-activar-todas.mjs: 196 ms). rAF tras el clic 28 ms, peor hueco entre frames 33 ms. 39 clústeres, suma 9.302 (3 puntos sueltos fuera de clúster).
-- Móvil: 194 ms (herramienta: 210 ms). rAF 22 ms, peor hueco 33 ms. 38 clústeres, suma 9.300 (5 sueltos).
-Antes eran ≥119 s y 2.890/9.305 en móvil.
+Defectos por severidad: 2 menores (O1, O2), 0 altos, 0 medios; 1 observación no-defecto (O3).
 
-Defectos que siguen abiertos:
-- Baja (cosmético) D5 (resto): el total no lleva separador de miles — "Mostrando 9305 puntos", "Puntos (9305) · 1 encontrado", "1 de 9305 encontrados 0%" donde la referencia decía 9.305 (Intl.NumberFormat("es-ES") no agrupa 4 cifras, MapaInterno.tsx:15-16). El plural "1 encontrado" ya está bien. Reproducir: /mapa/ → marcar un punto → mirar el asa y .progreso-texto.
-
-Cerrados: D1, D2 (franja colapsada de 55 px solo con asa, buscador con visibility hidden; abierto: buscador 278..326, ficha 351..658, nota 535..609 dentro de 375×812), D3 (0/5 pageerror en escritorio y 0/5 en móvil), y la nota B ("Solo no encontrados": 464→463 en 255 ms escritorio / 263 ms móvil, vuelve a 464 al desmarcar; "vegas" da 0 resultados, usé "vegan" → cafe-takeout-023). Smoke corto OK en ambos tamaños (recarga sigue marcado 856/877 ms; Mi progreso con Enter/Escape y foco devuelto; export JSON válido; 0 consola/0 HTTP≥400).
+Los 3 más importantes:
+1. O1 (menor) — "Compartir enlace" copia la URL pero el aviso no se ve nunca. Pasos: /mapa/?p=clothing-001 → pulsar "Compartir enlace". Esperaba URL en portapapeles + aviso visible; vi la URL copiada (clipboard.ok) pero 0 nodos de estado, sin texto "Enlace copiado" y modal cerrado. Causa: setMensaje("Enlace copiado al portapapeles.") (MapaInterno.tsx:597) y mensaje solo se pinta dentro del modal "Mi progreso" (MapaInterno.tsx:955-957); si el permiso de portapapeles falla, el catch vacío (:600-602) tampoco avisa. Captura ola2-escritorio-06-compartir.png.
+2. O2 (menor) — búsqueda offline falla sin aviso si no hubo búsqueda online previa. Pasos: /mapa/ online con SW activo → setOffline(true) → recargar /mapa/ (carga de caché: 52 categorías, 29 clústeres) → escribir "cajero". Vi 0 resultados, ningún mensaje, pageerror "Failed to fetch". Causa: /datos/busqueda.json no está en el precache del SW (solo indice.json y geo); con una búsqueda online previa offline da 24 resultados y ficha. Capturas ola2-offline-01/02.
+3. O3 (observación, no defecto) — las capturas de la ficha son hotlink a https://gta6.fbritoferreira.com/screenshots/… (200, ~77 KB, GitHub); el SW no las precachea (offline solo salen de caché HTTP max-age=600) y la categoría nueva reales no trae ninguna (0/1019). Si el host cae, la caja 16:9 queda vacía sin romper layout.

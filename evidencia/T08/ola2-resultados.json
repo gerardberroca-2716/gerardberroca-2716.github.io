@@ -1,0 +1,465 @@
+{
+  "ejecutado": "2026-12-18T06:26:07.325Z",
+  "local": {
+    "escritorio": {
+      "imagenes": {
+        "clothing001": {
+          "msHastaFicha": 1626,
+          "natOk": true,
+          "antes": {
+            "figuras": 1,
+            "hayFigure": true,
+            "altoCaja": 191,
+            "cajaTop": 420,
+            "cajaBottom": 611,
+            "img": {
+              "src": "https://gta6.fbritoferreira.com/screenshots/clothing-001.jpg",
+              "visible": true,
+              "complete": true,
+              "naturalWidth": 640,
+              "naturalHeight": 360,
+              "alt": "Captura de Stock 305",
+              "w": 337,
+              "h": 189,
+              "top": 421
+            },
+            "cls": 0.008,
+            "fichaTop": 194
+          },
+          "despues": {
+            "figuras": 1,
+            "hayFigure": true,
+            "altoCaja": 191,
+            "cajaTop": 420,
+            "cajaBottom": 611,
+            "img": {
+              "src": "https://gta6.fbritoferreira.com/screenshots/clothing-001.jpg",
+              "visible": true,
+              "complete": true,
+              "naturalWidth": 640,
+              "naturalHeight": 360,
+              "alt": "Captura de Stock 305",
+              "w": 337,
+              "h": 189,
+              "top": 421
+            },
+            "cls": 0.008,
+            "fichaTop": 194
+          }
+        },
+        "atm001": {
+          "figuras": 1,
+          "hayFigure": true,
+          "altoCaja": 191,
+          "cajaTop": 333,
+          "cajaBottom": 524,
+          "img": {
+            "src": "https://gta6.fbritoferreira.com/screenshots/gta6-atm-001.webp",
+            "visible": true,
+            "complete": true,
+            "naturalWidth": 320,
+            "naturalHeight": 180,
+            "alt": "Captura de Cajero automático",
+            "w": 337,
+            "h": 189,
+            "top": 334
+          },
+          "cls": 0.008,
+          "fichaTop": 194
+        },
+        "sinImagen": {
+          "figuras": 0,
+          "hayFigure": false,
+          "altoCaja": null,
+          "cajaTop": null,
+          "cajaBottom": null,
+          "img": null,
+          "cls": 0.004,
+          "fichaTop": 194,
+          "nombre": "Arrow Gas Station"
+        }
+      },
+      "reales": {
+        "busquedaHotel": {
+          "resultados": 24,
+          "primeros": [
+            {
+              "t": "Hotel submarinoHallazgos submarinos",
+              "s": "Hallazgos submarinos"
+            },
+            {
+              "t": "Hotel DixonSitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach",
+              "s": "Sitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach"
+            },
+            {
+              "t": "Hotel NeptuneSitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach",
+              "s": "Sitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach"
+            }
+          ],
+          "idxReal": 1
+        },
+        "ficha": {
+          "nombre": "Hotel Dixon",
+          "tipo": "🏨 Sitios con contraparte real",
+          "zona": "Hoteles · Shore Dr, Ocean Beach, Vice Beach",
+          "desc": "Inspirado en un lugar real: Hotel Victor, 1144 Ocean Dr, Miami Beach, FL 33139.",
+          "url": "/mapa/?p=real-L32",
+          "figura": 0
+        }
+      },
+      "compartir": {
+        "urlFicha": "http://127.0.0.1:3100/mapa/?p=real-L32",
+        "clip": "http://127.0.0.1:3100/mapa/?p=real-L32",
+        "shared": null,
+        "statusVisibles": [],
+        "textoAvisoEnPagina": false,
+        "modalAbierto": false
+      },
+      "formato": {
+        "progreso": "1 de 10.324 encontrados0%",
+        "chip": "Mostrando 1.824 puntos",
+        "asa": "Contraer"
+      },
+      "smoke": {
+        "home": "OK El mapa de GTA 6 en español, abiert",
+        "mapa": "OK 619ms",
+        "abrir-asa": "OK n/a",
+        "buscar-cajero": "OK 24 res",
+        "ficha": "OK Cajero automático · 🛍 Tiendas y servicios",
+        "marcar": "OK ✓ Encontrado",
+        "recargar-sigue": "OK ✓ Encontrado 890ms",
+        "exportar": "OK gtall6-progreso.json app=gtall6 v=1 puntos=[\"atm-001\"] {\"e\":true}"
+      },
+      "instalar": {
+        "botonesInstalar": 0,
+        "textoInstalar": false,
+        "h1": "El mapa de GTA 6 en español, abierto y sin registro.",
+        "sw": 1280,
+        "cw": 1280,
+        "loadMs": 86
+      }
+    },
+    "movil": {
+      "imagenes": {
+        "clothing001": {
+          "msHastaFicha": 1554,
+          "natOk": true,
+          "antes": {
+            "figuras": 1,
+            "hayFigure": true,
+            "altoCaja": 193,
+            "cajaTop": 577,
+            "cajaBottom": 770,
+            "img": {
+              "src": "https://gta6.fbritoferreira.com/screenshots/clothing-001.jpg",
+              "visible": true,
+              "complete": true,
+              "naturalWidth": 640,
+              "naturalHeight": 360,
+              "alt": "Captura de Stock 305",
+              "w": 341,
+              "h": 191,
+              "top": 578
+            },
+            "cls": 0,
+            "fichaTop": 351
+          },
+          "despues": {
+            "figuras": 1,
+            "hayFigure": true,
+            "altoCaja": 193,
+            "cajaTop": 577,
+            "cajaBottom": 770,
+            "img": {
+              "src": "https://gta6.fbritoferreira.com/screenshots/clothing-001.jpg",
+              "visible": true,
+              "complete": true,
+              "naturalWidth": 640,
+              "naturalHeight": 360,
+              "alt": "Captura de Stock 305",
+              "w": 341,
+              "h": 191,
+              "top": 578
+            },
+            "cls": 0,
+            "fichaTop": 351
+          }
+        },
+        "atm001": {
+          "figuras": 1,
+          "hayFigure": true,
+          "altoCaja": 193,
+          "cajaTop": 490,
+          "cajaBottom": 683,
+          "img": {
+            "src": "https://gta6.fbritoferreira.com/screenshots/gta6-atm-001.webp",
+            "visible": true,
+            "complete": true,
+            "naturalWidth": 320,
+            "naturalHeight": 180,
+            "alt": "Captura de Cajero automático",
+            "w": 341,
+            "h": 191,
+            "top": 491
+          },
+          "cls": 0,
+          "fichaTop": 351
+        },
+        "sinImagen": {
+          "figuras": 0,
+          "hayFigure": false,
+          "altoCaja": null,
+          "cajaTop": null,
+          "cajaBottom": null,
+          "img": null,
+          "cls": 0,
+          "fichaTop": 351,
+          "nombre": "Arrow Gas Station"
+        }
+      },
+      "reales": {
+        "busquedaHotel": {
+          "resultados": 24,
+          "primeros": [
+            {
+              "t": "Hotel submarinoHallazgos submarinos",
+              "s": "Hallazgos submarinos"
+            },
+            {
+              "t": "Hotel DixonSitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach",
+              "s": "Sitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach"
+            },
+            {
+              "t": "Hotel NeptuneSitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach",
+              "s": "Sitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach"
+            }
+          ],
+          "idxReal": 1
+        },
+        "ficha": {
+          "nombre": "Hotel Dixon",
+          "tipo": "🏨 Sitios con contraparte real",
+          "zona": "Hoteles · Shore Dr, Ocean Beach, Vice Beach",
+          "desc": "Inspirado en un lugar real: Hotel Victor, 1144 Ocean Dr, Miami Beach, FL 33139.",
+          "url": "/mapa/?p=real-L32",
+          "figura": 0
+        }
+      },
+      "compartir": {
+        "urlFicha": "http://127.0.0.1:3100/mapa/?p=real-L32",
+        "clip": "ERR:Failed to execute 'readText' on 'Clipboard': Read permission",
+        "shared": {
+          "title": "Hotel Dixon · GTAll6",
+          "url": "http://127.0.0.1:3100/mapa/?p=real-L32"
+        },
+        "statusVisibles": [],
+        "textoAvisoEnPagina": false,
+        "modalAbierto": false
+      },
+      "formato": {
+        "progreso": "1 de 10.324 encontrados0%",
+        "chip": "Mostrando 1.824 puntos",
+        "asa": "Puntos (10.324) · 1 encontrado"
+      },
+      "smoke": {
+        "home": "OK El mapa de GTA 6 en español, abiert",
+        "mapa": "OK 619ms",
+        "abrir-asa": "OK Contraer",
+        "buscar-cajero": "OK 24 res",
+        "ficha": "OK Cajero automático · 🛍 Tiendas y servicios",
+        "marcar": "OK ✓ Encontrado",
+        "recargar-sigue": "OK ✓ Encontrado 882ms",
+        "exportar": "OK gtall6-progreso.json app=gtall6 v=1 puntos=[\"atm-001\"] {\"e\":true}"
+      },
+      "instalar": {
+        "botonesInstalar": 0,
+        "textoInstalar": false,
+        "h1": "El mapa de GTA 6 en español, abierto y sin registro.",
+        "sw": 375,
+        "cw": 375,
+        "loadMs": 168
+      }
+    }
+  },
+  "publico": {
+    "escritorio": {
+      "homeMs": 512,
+      "home": {
+        "h1": "El mapa de GTA 6 en español, abierto y sin registro.",
+        "botonesInstalar": 0,
+        "sw": 1280,
+        "cw": 1280,
+        "ua": true
+      },
+      "mapaMs": 1059,
+      "mapa": {
+        "url": "/mapa/",
+        "kinds": 52,
+        "clusters": 31,
+        "chip": "Mostrando 1.265 puntos"
+      },
+      "busquedaHotel": {
+        "n": 24,
+        "primeros": [
+          {
+            "t": "Hotel submarinoHallazgos submarinos",
+            "s": "Hallazgos submarinos"
+          },
+          {
+            "t": "Hotel DixonSitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach",
+            "s": "Sitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach"
+          },
+          {
+            "t": "Hotel NeptuneSitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach",
+            "s": "Sitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach"
+          }
+        ]
+      },
+      "idxReal": 1,
+      "ficha": {
+        "figuras": 0,
+        "hayFigure": false,
+        "altoCaja": null,
+        "cajaTop": null,
+        "cajaBottom": null,
+        "img": null,
+        "cls": 0.004,
+        "fichaTop": 194
+      },
+      "fichaInfo": {
+        "nombre": "Hotel Dixon",
+        "tipo": "🏨 Sitios con contraparte real",
+        "desc": "Inspirado en un lugar real: Hotel Victor, 1144 Ocean Dr, Miami Beach, FL 33139.",
+        "url": "/mapa/?p=real-L32"
+      },
+      "sw": {
+        "registrado": true,
+        "controller": true,
+        "registros": 1
+      }
+    },
+    "movil": {
+      "homeMs": 396,
+      "home": {
+        "h1": "El mapa de GTA 6 en español, abierto y sin registro.",
+        "botonesInstalar": 0,
+        "sw": 375,
+        "cw": 375,
+        "ua": true
+      },
+      "mapaMs": 675,
+      "mapa": {
+        "url": "/mapa/",
+        "kinds": 52,
+        "clusters": 29,
+        "chip": "Mostrando 1.265 puntos"
+      },
+      "busquedaHotel": {
+        "n": 24,
+        "primeros": [
+          {
+            "t": "Hotel submarinoHallazgos submarinos",
+            "s": "Hallazgos submarinos"
+          },
+          {
+            "t": "Hotel DixonSitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach",
+            "s": "Sitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach"
+          },
+          {
+            "t": "Hotel NeptuneSitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach",
+            "s": "Sitios con contraparte real · Shore Dr, Ocean Beach, Vice Beach"
+          }
+        ]
+      },
+      "idxReal": 1,
+      "ficha": {
+        "figuras": 0,
+        "hayFigure": false,
+        "altoCaja": null,
+        "cajaTop": null,
+        "cajaBottom": null,
+        "img": null,
+        "cls": 0,
+        "fichaTop": 351
+      },
+      "fichaInfo": {
+        "nombre": "Hotel Dixon",
+        "tipo": "🏨 Sitios con contraparte real",
+        "desc": "Inspirado en un lugar real: Hotel Victor, 1144 Ocean Dr, Miami Beach, FL 33139.",
+        "url": "/mapa/?p=real-L32"
+      },
+      "sw": {
+        "registrado": true,
+        "controller": true,
+        "registros": 1
+      }
+    }
+  },
+  "offline": {
+    "swReady": true,
+    "controller": true,
+    "recargaOnlineMs": 364,
+    "controller2": true,
+    "offlineRecarga": {
+      "titulo": "Mapa interactivo de Leonida · GTAll6",
+      "url": "/mapa/",
+      "leaflet": true,
+      "kinds": 52,
+      "clusters": 29,
+      "bodyInicio": "Saltar al contenido GTAll6 Mapa Guías Historia Acerca Puntos (10.324) · 0 encontrados 0 de 10.324 en"
+    },
+    "errNaveg": null,
+    "offlineBuscar": {
+      "error": "page.waitForSelector: Timeout 8000ms exceeded."
+    }
+  },
+  "consola": {
+    "local-escritorio": {
+      "console": [],
+      "pageerror": [],
+      "http": [],
+      "failed": []
+    },
+    "local-movil": {
+      "console": [],
+      "pageerror": [],
+      "http": [],
+      "failed": []
+    },
+    "publico-escritorio": {
+      "console": [],
+      "pageerror": [],
+      "http": [],
+      "failed": []
+    },
+    "publico-movil": {
+      "console": [],
+      "pageerror": [],
+      "http": [],
+      "failed": []
+    },
+    "offline": {
+      "console": [
+        {
+          "tag": "offline",
+          "tipo": "error",
+          "texto": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "pageerror": [
+        {
+          "tag": "offline",
+          "texto": "Failed to fetch"
+        }
+      ],
+      "http": [],
+      "failed": [
+        {
+          "tag": "offline",
+          "url": "http://127.0.0.1:3100/datos/busqueda.json",
+          "error": "net::ERR_FAILED"
+        }
+      ]
+    }
+  }
+}

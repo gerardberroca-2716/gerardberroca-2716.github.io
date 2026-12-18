@@ -1255,6 +1255,30 @@ p {
   background: var(--panel-2);
 }
 
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 1400;
+  max-width: min(92vw, 420px);
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: var(--panel-solido);
+  border: 1px solid var(--borde-fuerte);
+  color: var(--texto);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+
+@media (max-width: 900px) {
+  .toast {
+    bottom: 86px;
+  }
+}
+
 .mapa-cargando {
   display: grid;
   place-items: center;

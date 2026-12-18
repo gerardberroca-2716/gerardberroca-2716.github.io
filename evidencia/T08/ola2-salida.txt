@@ -1,0 +1,38 @@
+LOCAL escritorio home: {"botonesInstalar":0,"textoInstalar":false,"h1":"El mapa de GTA 6 en español, abierto y sin registro.","sw":1280,"cw":1280,"loadMs":86}
+LOCAL escritorio img clothing-001: natOk=true {"figuras":1,"hayFigure":true,"altoCaja":191,"cajaTop":420,"cajaBottom":611,"img":{"src":"https://gta6.fbritoferreira.com/screenshots/clothing-001.jpg","visible":true,"complete":true,"naturalWidth":640,"naturalHeight":360,"alt":"Captura de Stock 305","w":337,"h":189,"top":421},"cls":0.008,"fichaTop":194} · antes(naturalW=640, altoCaja=191, cls=0.008)
+LOCAL escritorio img atm-001: {"figuras":1,"hayFigure":true,"altoCaja":191,"cajaTop":333,"cajaBottom":524,"img":{"src":"https://gta6.fbritoferreira.com/screenshots/gta6-atm-001.webp","visible":true,"complete":true,"naturalWidth":320,"naturalHeight":180,"alt":"Captura de Cajero automático","w":337,"h":189,"top":334},"cls":0.008,"
+LOCAL escritorio sin imagen (Arrow Gas Station): figuras=0 hayFigure=false
+LOCAL escritorio reales: fila="🏨 Sitios con contraparte real 1.019" · chip inicial="Mostrando 1.265 puntos" · activar={"ok":true,"ms":106,"texto":"Mostrando 2.284 puntos"} · solo=Mostrando 1.019 puntos clusters=29 suma=1015 activos=["Sitios con contraparte real"]
+LOCAL escritorio hotel: resultados=24 idxReal=1 · {"nombre":"Hotel Dixon","tipo":"🏨 Sitios con contraparte real","zona":"Hoteles · Shore Dr, Ocean Beach, Vice Beach","desc":"Inspirado en un lugar real: Hotel Victor, 1144 Ocean Dr, Miami Beach, FL 33139.","url":"/mapa/?p=real-L32","figura":0}
+LOCAL escritorio compartir: clip="http://127.0.0.1:3100/mapa/?p=real-L32" shared=null avisoVisible=false modal=false status=[]
+LOCAL escritorio formato: asa="Contraer" · progreso="1 de 10.324 encontrados0%" · chip="Mostrando 1.824 puntos"
+SMOKE escritorio home: OK El mapa de GTA 6 en español, abiert
+SMOKE escritorio mapa: OK 619ms
+SMOKE escritorio abrir-asa: OK n/a
+SMOKE escritorio buscar-cajero: OK 24 res
+SMOKE escritorio ficha: OK Cajero automático · 🛍 Tiendas y servicios
+SMOKE escritorio marcar: OK ✓ Encontrado
+SMOKE escritorio recargar-sigue: OK ✓ Encontrado 890ms
+SMOKE escritorio exportar: OK gtall6-progreso.json app=gtall6 v=1 puntos=["atm-001"] {"e":true}
+LOCAL escritorio consola: {"c":0,"pe":[],"http":[],"failed":[]}
+LOCAL movil home: {"botonesInstalar":0,"textoInstalar":false,"h1":"El mapa de GTA 6 en español, abierto y sin registro.","sw":375,"cw":375,"loadMs":168}
+LOCAL movil img clothing-001: natOk=true {"figuras":1,"hayFigure":true,"altoCaja":193,"cajaTop":577,"cajaBottom":770,"img":{"src":"https://gta6.fbritoferreira.com/screenshots/clothing-001.jpg","visible":true,"complete":true,"naturalWidth":640,"naturalHeight":360,"alt":"Captura de Stock 305","w":341,"h":191,"top":578},"cls":0,"fichaTop":351} · antes(naturalW=640, altoCaja=193, cls=0)
+LOCAL movil img atm-001: {"figuras":1,"hayFigure":true,"altoCaja":193,"cajaTop":490,"cajaBottom":683,"img":{"src":"https://gta6.fbritoferreira.com/screenshots/gta6-atm-001.webp","visible":true,"complete":true,"naturalWidth":320,"naturalHeight":180,"alt":"Captura de Cajero automático","w":341,"h":191,"top":491},"cls":0,"fich
+LOCAL movil sin imagen (Arrow Gas Station): figuras=0 hayFigure=false
+LOCAL movil reales: fila="🏨 Sitios con contraparte real 1.019" · chip inicial="Mostrando 1.265 puntos" · activar={"ok":true,"ms":110,"texto":"Mostrando 2.284 puntos"} · solo=Mostrando 1.019 puntos clusters=31 suma=1016 activos=["Sitios con contraparte real"]
+LOCAL movil hotel: resultados=24 idxReal=1 · {"nombre":"Hotel Dixon","tipo":"🏨 Sitios con contraparte real","zona":"Hoteles · Shore Dr, Ocean Beach, Vice Beach","desc":"Inspirado en un lugar real: Hotel Victor, 1144 Ocean Dr, Miami Beach, FL 33139.","url":"/mapa/?p=real-L32","figura":0}
+LOCAL movil compartir: clip="ERR:Failed to execute 'readText' on 'Clipboard': Read permission" shared={"title":"Hotel Dixon · GTAll6","url":"http://127.0.0.1:3100/mapa/?p=real-L32"} avisoVisible=false modal=false status=[]
+LOCAL movil formato: asa="Puntos (10.324) · 1 encontrado" · progreso="1 de 10.324 encontrados0%" · chip="Mostrando 1.824 puntos"
+SMOKE movil home: OK El mapa de GTA 6 en español, abiert
+SMOKE movil mapa: OK 619ms
+SMOKE movil abrir-asa: OK Contraer
+SMOKE movil buscar-cajero: OK 24 res
+SMOKE movil ficha: OK Cajero automático · 🛍 Tiendas y servicios
+SMOKE movil marcar: OK ✓ Encontrado
+SMOKE movil recargar-sigue: OK ✓ Encontrado 882ms
+SMOKE movil exportar: OK gtall6-progreso.json app=gtall6 v=1 puntos=["atm-001"] {"e":true}
+LOCAL movil consola: {"c":0,"pe":[],"http":[],"failed":[]}
+PUBLICO escritorio: home 512ms {"h1":"El mapa de GTA 6 en español, abierto y sin registro.","botonesInstalar":0,"sw":1280,"cw":1280,"ua":true} · mapa 1059ms {"url":"/mapa/","kinds":52,"clusters":31,"chip":"Mostrando 1.265 puntos"} · hotel n=24 idxReal=1 · ficha={"nombre":"Hotel Dixon","tipo":"🏨 Sitios con contraparte real","desc":"Inspirado en un lugar real: Hotel Victor, 1144 Ocean Dr, Miami Beach, FL 33139.","url":"/mapa/?p=real-L32"} figuras=0 · sw={"registrado":true,"controller":true,"registros":1} · consola c=0 pe=[] http=[] failed=[]
+PUBLICO movil: home 396ms {"h1":"El mapa de GTA 6 en español, abierto y sin registro.","botonesInstalar":0,"sw":375,"cw":375,"ua":true} · mapa 675ms {"url":"/mapa/","kinds":52,"clusters":29,"chip":"Mostrando 1.265 puntos"} · hotel n=24 idxReal=1 · ficha={"nombre":"Hotel Dixon","tipo":"🏨 Sitios con contraparte real","desc":"Inspirado en un lugar real: Hotel Victor, 1144 Ocean Dr, Miami Beach, FL 33139.","url":"/mapa/?p=real-L32"} figuras=0 · sw={"registrado":true,"controller":true,"registros":1} · consola c=0 pe=[] http=[] failed=[]
+OFFLINE: {"swReady":true,"controller":true,"recargaOnlineMs":364,"controller2":true,"offlineRecarga":{"titulo":"Mapa interactivo de Leonida · GTAll6","url":"/mapa/","leaflet":true,"kinds":52,"clusters":29,"bodyInicio":"Saltar al contenido GTAll6 Mapa Guías Historia Acerca Puntos (10.324) · 0 encontrados 0 de 10.324 en"},"errNaveg":null,"offlineBuscar":{"error":"page.waitForSelector: Timeout 8000ms exceeded."}} consola: {"c":1,"pe":[{"tag":"offline","texto":"Failed to fetch"}],"http":[]}
+listo → evidencia/T08/ola2-resultados.json

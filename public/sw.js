@@ -1,5 +1,5 @@
 /* GTAll6 service worker: shell + datos cacheados; la app sigue usable sin red. */
-const VERSION = "gtall6-v1";
+const VERSION = "gtall6-v2";
 const SHELL = [
   "/",
   "/mapa/",
@@ -9,6 +9,7 @@ const SHELL = [
   "/offline/",
   "/manifest.webmanifest",
   "/datos/indice.json",
+  "/datos/busqueda.json",
   "/geo/fondo.webp",
   "/geo/etiquetas.json",
   "/iconos/icono-192.png",

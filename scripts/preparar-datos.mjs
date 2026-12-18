@@ -70,7 +70,9 @@ async function main() {
     const tipo = l10n.types[p.type] || p.type;
     const desc = es.d || p.description || "";
     const area = p.area || p.region || "";
-    const shot = p.screenshot ? `https://gta6.fbritoferreira.com/${p.screenshot}` : "";
+    // OJO: las capturas in-game del upstream NO están cubiertas por su CC BY 4.0
+    // (su LICENSE excluye "in-game screenshots"): no se usan ni se enlazan.
+    const shot = "";
     const fuentes = Array.isArray(p.source_urls)
       ? p.source_urls.filter((u) => typeof u === "string" && u.startsWith("https://"))
       : [];
