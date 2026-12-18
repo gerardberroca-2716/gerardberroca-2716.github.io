@@ -1,0 +1,87 @@
+{
+  "overflowHome": {
+    "vw": 375,
+    "sw": 376,
+    "bodySw": 376,
+    "malos": [
+      {
+        "tag": "a",
+        "cls": "solo-lectores",
+        "left": -1,
+        "right": 0,
+        "w": 1,
+        "pos": "absolute",
+        "ov": "hidden"
+      },
+      {
+        "tag": "nav",
+        "cls": "nav",
+        "left": 120,
+        "right": 376.1,
+        "w": 256.1,
+        "pos": "static",
+        "ov": "visible"
+      },
+      {
+        "tag": "a",
+        "cls": "",
+        "left": 311.3,
+        "right": 376.1,
+        "w": 64.8,
+        "pos": "static",
+        "ov": "visible"
+      }
+    ]
+  },
+  "offlineA": {
+    "sw": true,
+    "cache": {
+      "gtall6-v2": {
+        "n": 13,
+        "busqueda": true,
+        "shop": false,
+        "tiles": 0
+      }
+    },
+    "antesBuscar": {
+      "leaflet": true,
+      "kinds": 52,
+      "clusters": 32,
+      "tilesDom": 12,
+      "tilesOk": 12
+    },
+    "resultados": 24,
+    "fichaError": "timeout esperando .ficha h2",
+    "aviso": "0 de 10.324 encontrados 0% Activar todas Desactivar todas Solo no encontrados Mi progreso (0 ★) Mostrando 1.265 puntos ACTIVIDADES Lugares de meditación 11 Cana",
+    "consola": [
+      "error: Failed to load resource: net::ERR_FAILED",
+      "warning: abrirPorId falló: TypeError: Failed to fetch\n    at aa (http://127.0.0.1:3100/_next/static/chunks/1i0o9u8ull-m"
+    ]
+  },
+  "offlineB": {
+    "sw": true,
+    "cache": {
+      "gtall6-v2": {
+        "n": 29,
+        "busqueda": true,
+        "shop": true,
+        "tiles": 15
+      }
+    },
+    "antesBuscar": {
+      "leaflet": true,
+      "kinds": 52,
+      "clusters": 32,
+      "tilesDom": 12,
+      "tilesOk": 12
+    },
+    "resultados": 24,
+    "ficha": "Cajero automático",
+    "figuras": 0,
+    "consola": [
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  }
+}

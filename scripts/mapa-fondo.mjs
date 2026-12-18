@@ -21,7 +21,7 @@ const html = `<!doctype html><html><body style="margin:0;background:#081d36">
 <script>
 const base = ${JSON.stringify(base)};
 const S = ${S};
-const py = (y) => (y + 1024) * S; // latitud gtadb (-1024..0) → píxel
+const py = (y) => -y * S; // latitud gtadb (-1024..0) → píxel: norte (0) arriba
 const c = document.getElementById("c");
 const g = c.getContext("2d");
 g.fillStyle = "#2f90b0"; g.fillRect(0, 0, c.width, c.height);

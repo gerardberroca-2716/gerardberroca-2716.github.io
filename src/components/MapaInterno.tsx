@@ -333,6 +333,7 @@ export default function MapaInterno() {
         if (punto) seleccionar(punto);
       } catch (e) {
         console.warn("abrirPorId falló:", e);
+        setAviso("Sin conexión y esta categoría aún no está descargada. Conéctate un momento y vuelve a intentarlo.");
       }
     },
     [activarKind, asegurarPuntos, seleccionar],
@@ -596,6 +597,13 @@ export default function MapaInterno() {
     if (toastTimer.current) window.clearTimeout(toastTimer.current);
     toastTimer.current = window.setTimeout(() => setToast(null), 3200);
   };
+
+  useEffect(
+    () => () => {
+      if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    },
+    [],
+  );
 
   const compartir = async () => {
     if (typeof window === "undefined") return;
@@ -1003,7 +1011,7 @@ function dibujarBase(mapa: L.Map, etiquetas: EtiquetaGeo[]) {
     maxNativeZoom: 5,
     bounds: [
       [-1024, 0],
-      [0, 1024],
+      [0, 768], // gtadb no tiene la columna x=3 en z0: limitamos para no pedir teselas que no existen
     ],
     noWrap: true,
     keepBuffer: 2,

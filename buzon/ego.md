@@ -1,12 +1,12 @@
-<!-- 20261218-002945 turno de ego (333.0s, HTTP 200) -->
+<!-- 20261218-011948 turno de ego (846.2s, HTTP 200) -->
 
-Veredicto: **RECHAZADO** (informe en `verificacion/T15.md`; commit `755969e`).
+Veredicto: **APROBADO** (informe en `verificacion/T16.md`; commit `5cdbaa3`).
 
-Defectos: **1 BLOQUEANTE, 2 MENOR, 2 NIT.**
+Defectos: **0 BLOQUEANTE, 0 MAYOR, 5 MENOR, 4 NIT.**
 
 Los 3 más importantes:
-1. `scripts/preparar-datos.mjs:29` + `src/components/MapaInterno.tsx:727` — BLOQUEANTE: la ficha carga capturas in-game del juego que el LICENSE del upstream excluye expresamente de CC BY 4.0 ("in-game screenshots … are not licensed here"), contra la regla dura §2 de la spec y sin registro en PENDIENTES (el mensaje del commit las llama "CC BY 4.0": afirmación falsa).
-2. `src/app/acerca/page.tsx` / `SiteFooter.tsx` — MENOR: si las capturas quedan, falta el crédito del titular en la página de créditos y el footer.
-3. `src/components/MapaInterno.tsx:588` — MENOR: `compartir` falla en silencio (portapapeles denegado o share cancelado sin feedback al usuario).
+1. `scripts/mapa-fondo.mjs:126` — MENOR: `py=(y+1024)*S` pone el sur arriba; el respaldo `fondo.webp` se ve invertido verticalmente durante la carga de teselas y en offline (verificado por píxel: la costa sur está en la parte alta de la imagen; lo correcto es `py=-y*S`).
+2. `public/sw.js` del commit (v2) — MENOR: cachea respuestas no-ok, así que los 404 de teselas esquina (z0 x=3) quedan en caché hasta bump; el delta sin commit ya lo corrige (`guardar()` con `res.ok`, v3) pero falta commit + recompilar `out/`.
+3. `src/components/MapaInterno.tsx:1004` del commit — MENOR: el `bounds` del tileLayer incluye la columna x=3 vacía (404 evitables); corregido en el delta (`[0,768]`), sin commit ni build.
 
-Lo demás de la ola 2 (tupla 11 + `reales` 1.019, zod, aria-activedescendant, BotonInstalar, CSS, tests dinámicos, 3 piezas de Bob) cumple lo encargado y pasó mis corridas: lint 0, typecheck limpio, unit 15/15, E2E 10/10, `datos:validar` ok (52 tipos con datos, 10.324).
+Notas clave: proyección/URL de teselas verificadas correctas contra el código de gtadb (fila 0 = norte, sin flip; rangos y ficheros de disco coinciden); fix T15 completo (0 rastros de hotlink, `/acerca` con créditos y nota de imágenes). La congelación se rompió a las 01:13 (delta sin commit de sw.js/globals/MapaInterno + evidencia de Morty): lo aprobado vale para el commit; antes de publicar hay que commitear el delta, recompilar y re-corrida ligera de E2E.

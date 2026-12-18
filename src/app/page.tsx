@@ -60,7 +60,6 @@ export default function Home() {
           </div>
           </div>
           <figure className="hero-visual">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/img/hero-mapa.webp"
               alt="Vista del mapa interactivo de Leónida con sus categorías activas"
@@ -72,7 +71,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="seccion" aria-labelledby="titulo-como">
+      <section className="seccion" aria-labelledby="titulo-categorias">
         <div className="contenedor">
           <div className="pieza-fila" style={{ marginBottom: "1.2rem" }}>
             <h2 className="seccion-titulo" id="titulo-categorias" style={{ margin: 0 }}>

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s · GTAll6",
   },
   description:
-    "Mapa interactivo de Leonida (GTA 6) en español: más de 9.000 puntos, búsqueda, filtros y tu progreso guardado en el dispositivo sin crear cuenta. Guías e historia con fuentes.",
+    "Mapa interactivo de Leonida (GTA 6) en español: más de 10.000 puntos, búsqueda, filtros y tu progreso guardado en el dispositivo sin crear cuenta. Guías e historia con fuentes.",
   applicationName: "GTAll6",
   manifest: "/manifest.webmanifest",
   icons: {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     siteName: "GTAll6",
     title: "GTAll6 — El mapa de GTA 6 en español, sin registro",
     description:
-      "Mapa interactivo de Leonida con más de 9.000 puntos, guías e historia. Tu progreso se guarda en tu dispositivo, sin cuenta obligatoria.",
+      "Mapa interactivo de Leonida con más de 10.000 puntos, guías e historia. Tu progreso se guarda en tu dispositivo, sin cuenta obligatoria.",
   },
   robots: { index: true, follow: true },
 };

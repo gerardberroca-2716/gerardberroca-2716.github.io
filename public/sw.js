@@ -1,5 +1,5 @@
 /* GTAll6 service worker: shell + datos cacheados; la app sigue usable sin red. */
-const VERSION = "gtall6-v2";
+const VERSION = "gtall6-v3";
 const SHELL = [
   "/",
   "/mapa/",
@@ -15,6 +15,13 @@ const SHELL = [
   "/geo/etiquetas.json",
   "/iconos/icono-192.png",
 ];
+
+/** Guarda en caché solo respuestas correctas (nunca 404/errores). */
+function guardar(req, res) {
+  if (!res || !res.ok) return;
+  const copia = res.clone();
+  caches.open(VERSION).then((c) => c.put(req, copia)).catch(() => {});
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -45,8 +52,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copia = res.clone();
-          caches.open(VERSION).then((c) => c.put(req, copia)).catch(() => {});
+          guardar(req, res);
           return res;
         })
         .catch(async () => {
@@ -67,8 +73,7 @@ self.addEventListener("fetch", (event) => {
         (hit) =>
           hit ||
           fetch(req).then((res) => {
-            const copia = res.clone();
-            caches.open(VERSION).then((c) => c.put(req, copia)).catch(() => {});
+            guardar(req, res);
             return res;
           })
       )
@@ -81,8 +86,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copia = res.clone();
-          caches.open(VERSION).then((c) => c.put(req, copia)).catch(() => {});
+          guardar(req, res);
           return res;
         })
         .catch(async () => (await caches.match(req)) || Response.error())
@@ -102,8 +106,7 @@ self.addEventListener("fetch", (event) => {
       (hit) =>
         hit ||
         fetch(req).then((res) => {
-          const copia = res.clone();
-          caches.open(VERSION).then((c) => c.put(req, copia)).catch(() => {});
+          guardar(req, res);
           return res;
         })
     )
