@@ -1,0 +1,412 @@
+{
+  "ejecutado": "2026-12-18T06:05:21.587Z",
+  "build": {
+    "sha": "e1c30ffe3a82",
+    "mapa/index.html": "2026-12-18T05:52:31.385Z",
+    "index.html": "2026-12-18T05:52:31.378Z",
+    "sw.js": "2026-12-18T05:44:55.567Z",
+    "chunks": 10,
+    "ultimoChunk": "2026-12-18T05:52:23.862Z"
+  },
+  "d1": {
+    "escritorio": {
+      "ok": true,
+      "msHilo": 28,
+      "msUi": 198,
+      "msTotal": 198,
+      "antes": {
+        "chips": [
+          "Mostrando 0 puntos"
+        ],
+        "clusters": 0
+      },
+      "chips": [
+        "Mostrando 9305 puntos"
+      ],
+      "mostrando": "9305",
+      "clusters": 39,
+      "sumaClusters": 9302,
+      "frames": 85,
+      "maxGapFrameMs": 33,
+      "activos": 51,
+      "texto": "0 de 9305 encontrados0%Activar todasDesactivar todas Solo no encontradosMi progreso (0 ★)Mostrando 9305 puntosActividades🧘Lugares de meditación11Solo🏀Canastas de baloncesto100Solo🏍Acrobacias y salt"
+    },
+    "movil": {
+      "ok": true,
+      "msHilo": 22,
+      "msUi": 194,
+      "msTotal": 194,
+      "antes": {
+        "chips": [
+          "Mostrando 0 puntos"
+        ],
+        "clusters": 0
+      },
+      "chips": [
+        "Mostrando 9305 puntos"
+      ],
+      "mostrando": "9305",
+      "clusters": 38,
+      "sumaClusters": 9300,
+      "frames": 84,
+      "maxGapFrameMs": 33,
+      "activos": 51,
+      "texto": "0 de 9305 encontrados0%Activar todasDesactivar todas Solo no encontradosMi progreso (0 ★)Mostrando 9305 puntosActividades🧘Lugares de meditación11Solo🏀Canastas de baloncesto100Solo🏍Acrobacias y salt"
+    }
+  },
+  "d2": {
+    "colapsado": {
+      "vh": 812,
+      "panel": {
+        "top": 756,
+        "bottom": 1389,
+        "h": 633,
+        "w": 375,
+        "vis": "visible",
+        "display": "flex",
+        "hit": "self"
+      },
+      "asa": {
+        "top": 757,
+        "bottom": 802,
+        "h": 45,
+        "w": 375,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "asaTexto": "Puntos (9305) · 0 encontrados",
+      "tope": {
+        "top": 802,
+        "bottom": 914,
+        "h": 112,
+        "w": 375,
+        "vis": "hidden",
+        "display": "block",
+        "hit": "ASIDE.panel "
+      },
+      "buscador": {
+        "top": 856,
+        "bottom": 903,
+        "h": 47,
+        "w": 343,
+        "vis": "hidden",
+        "display": "inline-block",
+        "hit": "ASIDE.panel "
+      },
+      "zoom": {
+        "top": 66,
+        "bottom": 136,
+        "h": 70,
+        "w": 36,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "atrib": {
+        "top": 682,
+        "bottom": 700,
+        "h": 18,
+        "w": 245,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "ficha": null,
+      "fichaAcciones": null,
+      "nota": null,
+      "fila": {
+        "top": 1143,
+        "bottom": 1183,
+        "h": 40,
+        "w": 343,
+        "vis": "visible",
+        "display": "flex",
+        "hit": "ASIDE.panel "
+      },
+      "bodyH": 1082,
+      "sw": 375
+    },
+    "abierto": {
+      "vh": 812,
+      "panel": {
+        "top": 179,
+        "bottom": 812,
+        "h": 633,
+        "w": 375,
+        "vis": "visible",
+        "display": "flex",
+        "hit": "self"
+      },
+      "asa": {
+        "top": 180,
+        "bottom": 224,
+        "h": 45,
+        "w": 375,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "asaTexto": "Contraer",
+      "tope": {
+        "top": 224,
+        "bottom": 336,
+        "h": 112,
+        "w": 375,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "buscador": {
+        "top": 278,
+        "bottom": 326,
+        "h": 47,
+        "w": 343,
+        "vis": "visible",
+        "display": "inline-block",
+        "hit": "self"
+      },
+      "zoom": {
+        "top": 66,
+        "bottom": 136,
+        "h": 70,
+        "w": 36,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "atrib": {
+        "top": 682,
+        "bottom": 700,
+        "h": 18,
+        "w": 245,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "ficha": null,
+      "fichaAcciones": null,
+      "nota": null,
+      "fila": {
+        "top": 565,
+        "bottom": 605,
+        "h": 40,
+        "w": 343,
+        "vis": "visible",
+        "display": "flex",
+        "hit": "self"
+      },
+      "bodyH": 1082,
+      "sw": 375
+    },
+    "conFicha": {
+      "vh": 812,
+      "panel": {
+        "top": 179,
+        "bottom": 812,
+        "h": 633,
+        "w": 375,
+        "vis": "visible",
+        "display": "flex",
+        "hit": "self"
+      },
+      "asa": {
+        "top": 180,
+        "bottom": 224,
+        "h": 45,
+        "w": 375,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "asaTexto": "Contraer",
+      "tope": {
+        "top": 224,
+        "bottom": 336,
+        "h": 112,
+        "w": 375,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "buscador": {
+        "top": 278,
+        "bottom": 326,
+        "h": 47,
+        "w": 343,
+        "vis": "visible",
+        "display": "inline-block",
+        "hit": "self"
+      },
+      "zoom": {
+        "top": 66,
+        "bottom": 136,
+        "h": 70,
+        "w": 36,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "atrib": {
+        "top": 682,
+        "bottom": 700,
+        "h": 18,
+        "w": 245,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "ficha": {
+        "top": 351,
+        "bottom": 658,
+        "h": 308,
+        "w": 343,
+        "vis": "visible",
+        "display": "flex",
+        "hit": "self"
+      },
+      "fichaAcciones": {
+        "top": 490,
+        "bottom": 525,
+        "h": 35,
+        "w": 343,
+        "vis": "visible",
+        "display": "grid",
+        "hit": "self"
+      },
+      "nota": {
+        "top": 535,
+        "bottom": 609,
+        "h": 74,
+        "w": 343,
+        "vis": "visible",
+        "display": "block",
+        "hit": "self"
+      },
+      "fila": null,
+      "bodyH": 1082,
+      "sw": 375
+    }
+  },
+  "d3": {
+    "escritorio": {
+      "veces": 5,
+      "pageerror": 0,
+      "detalle": [],
+      "http": [],
+      "console": []
+    },
+    "movil": {
+      "veces": 5,
+      "pageerror": 0,
+      "detalle": [],
+      "http": [],
+      "console": []
+    }
+  },
+  "d5": {
+    "movil": {
+      "progreso": "1 de 9305 encontrados0%",
+      "asa": "Puntos (9305) · 1 encontrado"
+    }
+  },
+  "soloNoEncontrados": {
+    "escritorio": {
+      "primerResultado": "VIVI's Vegan Deli & Bakery Comida, bares y clubes · Capri",
+      "nombre": "VIVI's Vegan Deli & Bakery",
+      "tipo": "🍔\nComida, bares y clubes",
+      "url": "?p=cafe-takeout-023",
+      "tipoNombre": "Comida, bares y clubes",
+      "antes": {
+        "texto": "Mostrando 464 puntos",
+        "n": 464
+      },
+      "despues": {
+        "texto": "Mostrando 463 puntos",
+        "n": 463
+      },
+      "tras": {
+        "texto": "Mostrando 464 puntos",
+        "n": 464
+      },
+      "tCambioMs": 255,
+      "clAntes": 447,
+      "clDespues": 446,
+      "ok": true
+    }
+  },
+  "smoke": {
+    "escritorio": {
+      "pasos": [
+        "home:OK El mapa de GTA 6 en español, abierto y s",
+        "mapa:OK 522ms",
+        "buscar:OK 24 resultados",
+        "ficha:OK Cajero automático · 🛍\nTiendas y servicios",
+        "marcar:OK ✓ Encontrado",
+        "recargar-sigue-marcado:OK ✓ Encontrado en 856ms (url ?p=atm-001)",
+        "volver-lista:OK 1 de 9305 encontrados0%",
+        "mi-progreso-teclado:OK {\"activoAntes\":\"Mi progreso (0 ★)\",\"focoDentro\":{\"dentro\":true,\"el\":\"BUTTON:Exportar archivo\"},\"focoVuelve\":\"Mi progreso (0 ★)\"}",
+        "exportar-json:OK gtall6-progreso.json app=gtall6 v=1 puntos=[\"atm-001\"] {\"e\":true}"
+      ],
+      "teclado": {
+        "activoAntes": "Mi progreso (0 ★)",
+        "focoDentro": {
+          "dentro": true,
+          "el": "BUTTON:Exportar archivo"
+        },
+        "focoVuelve": "Mi progreso (0 ★)"
+      },
+      "consola": {
+        "console": [],
+        "pageerror": [],
+        "http": [],
+        "failed": []
+      }
+    },
+    "movil": {
+      "pasos": [
+        "home:OK El mapa de GTA 6 en español, abierto y s",
+        "mapa:OK 527ms",
+        "buscar:FALLA locator.fill: Timeout 30000ms exceeded.",
+        "ficha:FALLA locator.click: Timeout 30000ms exceeded.",
+        "marcar:FALLA locator.click: Timeout 30000ms exceeded.",
+        "recargar-sigue-marcado:FALLA page.waitForSelector: Timeout 30000ms exceeded.",
+        "volver-lista:FALLA locator.click: Timeout 30000ms exceeded.",
+        "mi-progreso-teclado:OK {\"activoAntes\":\"Mi progreso (0 ★)\",\"focoDentro\":{\"dentro\":true,\"el\":\"BUTTON:Exportar archivo\"},\"focoVuelve\":\"Mi progreso (0 ★)\"}",
+        "exportar-json:OK gtall6-progreso.json app=gtall6 v=1 puntos=[] undefined"
+      ],
+      "teclado": {
+        "activoAntes": "Mi progreso (0 ★)",
+        "focoDentro": {
+          "dentro": true,
+          "el": "BUTTON:Exportar archivo"
+        },
+        "focoVuelve": "Mi progreso (0 ★)"
+      },
+      "consola": {
+        "console": [],
+        "pageerror": [],
+        "http": [],
+        "failed": []
+      }
+    }
+  },
+  "consola": {
+    "console": [],
+    "pageerror": [],
+    "http": [],
+    "failed": []
+  },
+  "erroresFase": [
+    "solo-movil: locator.fill: Timeout 30000ms exceeded."
+  ],
+  "buildFin": {
+    "sha": "e1c30ffe3a82",
+    "mapa/index.html": "2026-12-18T05:52:31.385Z",
+    "index.html": "2026-12-18T05:52:31.378Z",
+    "sw.js": "2026-12-18T05:44:55.567Z",
+    "chunks": 10,
+    "ultimoChunk": "2026-12-18T05:52:23.862Z"
+  },
+  "buildIgual": true
+}

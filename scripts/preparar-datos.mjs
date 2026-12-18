@@ -33,10 +33,11 @@ function escribir(archivo, obj) {
 const TIPOS_DESTACADOS = ["safehouse", "scoop", "stunt", "flamingo", "card"];
 
 async function main() {
-  const [categorias, l10n, locs, land, surface, roads, rails, distritos, labels, routes] = await Promise.all([
+  const [categorias, l10n, locs, places, land, surface, roads, rails, distritos, labels, routes] = await Promise.all([
     bajar("data/categories.json"),
     bajar("data/l10n-es.json"),
     bajar("data/locations.json"),
+    bajar("data/places.json"),
     bajar("data/land.json"),
     bajar("data/surface.json"),
     bajar("data/roads.json"),
@@ -69,12 +70,39 @@ async function main() {
     const tipo = l10n.types[p.type] || p.type;
     const desc = es.d || p.description || "";
     const area = p.area || p.region || "";
-    const fila = [p.id, r1(p.x), r1(1024 - p.y), nombre, tipo, desc, area, p.confidence === "community" ? 1 : 0, p.edition || ""];
+    const shot = p.screenshot ? `https://gta6.fbritoferreira.com/${p.screenshot}` : "";
+    const fuentes = Array.isArray(p.source_urls)
+      ? p.source_urls.filter((u) => typeof u === "string" && u.startsWith("https://"))
+      : [];
+    const fila = [p.id, r1(p.x), r1(1024 - p.y), nombre, tipo, desc, area, p.confidence === "community" ? 1 : 0, p.edition || "", shot, fuentes];
     if (!porKind.has(p.kind)) porKind.set(p.kind, []);
     porKind.get(p.kind).push(fila);
     busqueda.push([p.id, p.kind, r1(p.x), r1(1024 - p.y), nombre, area]);
     totales.set(p.kind, (totales.get(p.kind) || 0) + 1);
   }
+
+  // ---------- lugares con contraparte real (places.json) → pseudo-categoría "reales" ----------
+  const filasReales = [];
+  for (const p of places) {
+    if (typeof p.x !== "number" || typeof p.y !== "number") continue;
+    const nombre = l10n.names[p.name] || p.name;
+    const tipo = l10n.kinds[p.kind] || l10n.types[p.kind] || p.kind;
+    const partes = [];
+    if (p.real_life) partes.push(`Inspirado en un lugar real: ${p.real_life}.`);
+    else partes.push("Sin contraparte real documentada.");
+    if (p.service) partes.push(`Servicio: ${p.service}.`);
+    const area = p.area || "";
+    const id = `real-${p.id}`;
+    filasReales.push([
+      id, r1(p.x), r1(1024 - p.y), nombre, tipo, partes.join(" "), area,
+      p.confidence === "community" ? 1 : 0, "", "", [],
+    ]);
+    busqueda.push([id, "reales", r1(p.x), r1(1024 - p.y), nombre, area]);
+  }
+  porKind.set("reales", filasReales);
+  totales.set("reales", filasReales.length);
+  kinds.push({ id: "reales", nombre: "Sitios con contraparte real", grupo: "Places", color: "#ffc857", icono: "🏨", total: filasReales.length });
+  const totalPuntos = locs.length + filasReales.length;
 
   fs.rmSync(OUT_PUNTOS, { recursive: true, force: true });
   for (const k of kinds) {
@@ -93,7 +121,7 @@ async function main() {
     },
     grupos: Object.entries(l10n.groups).map(([id, nombre]) => ({ id, nombre })),
     tipos: kinds,
-    total: locs.length,
+    total: totalPuntos,
   });
   escribir(path.join(OUT_DATOS, "busqueda.json"), busqueda);
 
@@ -141,6 +169,8 @@ async function main() {
 
   console.log(JSON.stringify({
     puntos: locs.length,
+    lugares_reales: filasReales.length,
+    total: totalPuntos,
     kinds: kinds.length,
     kinds_con_datos: [...totales.keys()].length,
     avisos: avisos.slice(0, 5),

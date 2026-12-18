@@ -998,6 +998,22 @@ p {
   color: var(--texto-2);
 }
 
+.ficha-imagen-caja {
+  margin: 0;
+  border-radius: var(--radio-s);
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  background: #0b0f24;
+  aspect-ratio: 16 / 9;
+}
+
+.ficha-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .enlace-volver {
   align-self: flex-start;
   border: 0;

@@ -3,6 +3,7 @@ import path from "node:path";
 import Link from "next/link";
 import type { Indice } from "@/lib/tipos";
 import { leerPiezas, minutosLectura } from "@/lib/contenido";
+import { BotonInstalar } from "@/components/BotonInstalar";
 
 function leerIndice(): Indice | null {
   try {
@@ -40,6 +41,7 @@ export default function Home() {
             <Link prefetch={false} className="btn btn-sec" href="/guias/">
               Ver las guías
             </Link>
+            <BotonInstalar />
           </div>
           <div className="hero-datos">
             <span className="chip chip-rosa">

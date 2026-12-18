@@ -25,7 +25,7 @@ export const esquemaIndice = z.object({
   total: z.number().int().min(1),
 });
 
-/** [id, x, y, nombre, tipo, descripcion, area, confianza, edicion] */
+/** [id, x, y, nombre, tipo, descripcion, area, confianza, edicion, screenshot, fuentes[]] */
 export const esquemaPunto = z.tuple([
   z.string().min(1),
   z.number().min(0).max(1024),
@@ -36,6 +36,8 @@ export const esquemaPunto = z.tuple([
   z.string(),
   z.union([z.literal(0), z.literal(1)]),
   z.string(),
+  z.string(),
+  z.array(z.string().url()),
 ]);
 
 export const esquemaFilaBusqueda = z.tuple([

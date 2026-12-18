@@ -1,0 +1,2 @@
+escritorio {"msHastaUiLibre":69,"msHastaTerminarDibujo":196,"clusters":39,"sumaClusters":9302}
+movil {"msHastaUiLibre":23,"msHastaTerminarDibujo":210,"clusters":38,"sumaClusters":9300}

@@ -29,8 +29,8 @@ export type Indice = {
   total: number;
 };
 
-/** [id, x, y(arriba=1024-y), nombre, tipo, descripcion, area, confianza, edicion] */
-export type Punto = [string, number, number, string, string, string, string, 0 | 1, string];
+/** [id, x, y(arriba=1024-y), nombre, tipo, descripcion, area, confianza, edicion, screenshot(url o ""), fuentes[]] */
+export type Punto = [string, number, number, string, string, string, string, 0 | 1, string, string, string[]];
 
 /** [id, kind, x, y, nombre, area] */
 export type FilaBusqueda = [string, string, number, number, string, string];

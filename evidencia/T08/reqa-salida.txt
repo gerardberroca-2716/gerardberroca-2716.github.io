@@ -1,0 +1,32 @@
+D1 escritorio: ok=true msHilo=28 msUi(etiqueta+Dibujando fuera)=198 msTotal=198 mostrando=9305 clusters=39 suma=9302 maxGapFrame=33ms frames=85 | Mostrando 9305 puntos
+D1 movil: ok=true msHilo=22 msUi(etiqueta+Dibujando fuera)=194 msTotal=194 mostrando=9305 clusters=38 suma=9300 maxGapFrame=33ms frames=84 | Mostrando 9305 puntos
+D2 colapsado: {"asa":"Puntos (9305) · 0 encontrados","asaRect":{"top":757,"bottom":802,"h":45,"w":375,"vis":"visible","display":"block","hit":"self"},"topeVis":{"top":802,"bottom":914,"h":112,"w":375,"vis":"hidden","display":"block","hit":"ASIDE.panel "},"buscador":{"top":856,"bottom":903,"h":47,"w":343,"vis":"hidden","display":"inline-block","hit":"ASIDE.panel "},"atrib":{"top":682,"bottom":700,"h":18,"w":245,"vis":"visible","display":"block","hit":"self"},"zoom":{"top":66,"bottom":136,"h":70,"w":36,"vis":"visible","display":"block","hit":"self"},"bodyH":1082}
+D2 abierto: {"panel":{"top":179,"bottom":812,"h":633,"w":375,"vis":"visible","display":"flex","hit":"self"},"topeVis":"visible","buscador":{"top":278,"bottom":326,"h":47,"w":343,"vis":"visible","display":"inline-block","hit":"self"},"ficha":{"top":351,"bottom":658,"h":308,"w":343,"vis":"visible","display":"flex","hit":"self"},"acc":{"top":490,"bottom":525,"h":35,"w":343,"vis":"visible","display":"grid","hit":"self"},"nota":{"top":535,"bottom":609,"h":74,"w":343,"vis":"visible","display":"block","hit":"self"},"fila":null,"sw":375}
+D5 movil: {"progreso":"1 de 9305 encontrados0%","asa":"Puntos (9305) · 1 encontrado"}
+D3 escritorio: pageerror=0/5 http=[] console=[] []
+D3 movil: pageerror=0/5 http=[] console=[] []
+SOLO-NO-ENCONTRADOS escritorio: ok=true (VIVI's Vegan Deli & Bakery / Comida, bares y clubes · ?p=cafe-takeout-023) antes=Mostrando 464 puntos clusters=447 · despues=Mostrando 463 puntos (255ms) clusters=446 · tras desmarcar=Mostrando 464 puntos
+FASE FAIL solo-movil locator.fill: Timeout 30000ms exceeded.
+SMOKE escritorio home: OK El mapa de GTA 6 en español, abierto y s
+SMOKE escritorio mapa: OK 522ms
+SMOKE escritorio buscar: OK 24 resultados
+SMOKE escritorio ficha: OK Cajero automático · 🛍
+Tiendas y servicios
+SMOKE escritorio marcar: OK ✓ Encontrado
+SMOKE escritorio recargar-sigue-marcado: OK ✓ Encontrado en 856ms (url ?p=atm-001)
+SMOKE escritorio volver-lista: OK 1 de 9305 encontrados0%
+SMOKE escritorio mi-progreso-teclado: OK {"activoAntes":"Mi progreso (0 ★)","focoDentro":{"dentro":true,"el":"BUTTON:Exportar archivo"},"focoVuelve":"Mi progreso (0 ★)"}
+SMOKE escritorio exportar-json: OK gtall6-progreso.json app=gtall6 v=1 puntos=["atm-001"] {"e":true}
+SMOKE movil home: OK El mapa de GTA 6 en español, abierto y s
+SMOKE movil mapa: OK 527ms
+SMOKE movil buscar: FALLA locator.fill: Timeout 30000ms exceeded.
+SMOKE movil ficha: FALLA locator.click: Timeout 30000ms exceeded.
+SMOKE movil marcar: FALLA locator.click: Timeout 30000ms exceeded.
+SMOKE movil recargar-sigue-marcado: FALLA page.waitForSelector: Timeout 30000ms exceeded.
+SMOKE movil volver-lista: FALLA locator.click: Timeout 30000ms exceeded.
+SMOKE movil mi-progreso-teclado: OK {"activoAntes":"Mi progreso (0 ★)","focoDentro":{"dentro":true,"el":"BUTTON:Exportar archivo"},"focoVuelve":"Mi progreso (0 ★)"}
+SMOKE movil exportar-json: OK gtall6-progreso.json app=gtall6 v=1 puntos=[] undefined
+build {"sha":"e1c30ffe3a82","mapa/index.html":"2026-12-18T05:52:31.385Z","index.html":"2026-12-18T05:52:31.378Z","sw.js":"2026-12-18T05:44:55.567Z","chunks":10,"ultimoChunk":"2026-12-18T05:52:23.862Z"} igual= true
+consola global: {"console":[],"pageerror":[],"http":[],"failed":[]}
+listo → evidencia/T08/reqa-resultados.json
+EXIT=0

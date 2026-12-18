@@ -12,7 +12,7 @@ import { contarFavoritos, useProgreso } from "@/lib/progreso";
 type EtiquetaGeo = { nombre: string; x: number; y: number; principal?: boolean };
 type GeoEtiquetas = { vista: [number, number, number, number]; etiquetas: EtiquetaGeo[] };
 
-const fmtNum = new Intl.NumberFormat("es-ES");
+const fmtNum = new Intl.NumberFormat("es-ES", { useGrouping: "always" });
 const fmt = (n: number) => fmtNum.format(n);
 
 const ESTILO_ACTIVO = { radius: 5, weight: 1.3, fillOpacity: 0.92, opacity: 0.95 };
@@ -347,6 +347,11 @@ export default function MapaInterno() {
     let cancelado = false;
     const contenedor = contenedorRef.current;
     if (!contenedor) return;
+    const marcadoresLocal = marcadoresRef.current;
+    const visiblesLocal = visiblesRef.current;
+    const puntosLocal = puntosRef.current;
+    const filasLocal = filasRef.current;
+    const kindPorIdLocal = kindPorIdRef.current;
 
     const mapa = L.map(contenedor, {
       crs: L.CRS.Simple,
@@ -400,7 +405,7 @@ export default function MapaInterno() {
         const n = c.getChildCount();
         const tam = Math.round(Math.min(48, Math.max(30, 24 + Math.sqrt(n) * 1.5)));
         return new L.DivIcon({
-          html: `<span>${n.toLocaleString("es")}</span>`,
+          html: `<span>${fmt(n)}</span>`,
           className: "cluster-icono",
           iconSize: [tam, tam],
         });
@@ -487,11 +492,11 @@ export default function MapaInterno() {
       panesListos.current = false;
       renderPuntosRef.current = null;
       highlightRef.current = null;
-      marcadoresRef.current.clear();
-      visiblesRef.current.clear();
-      puntosRef.current.clear();
-      filasRef.current.clear();
-      kindPorIdRef.current.clear();
+      marcadoresLocal.clear();
+      visiblesLocal.clear();
+      puntosLocal.clear();
+      filasLocal.clear();
+      kindPorIdLocal.clear();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -579,6 +584,22 @@ export default function MapaInterno() {
   const tipoSel = seleccion?.tipo ?? null;
   const entrada = seleccionId ? progreso[seleccionId] : undefined;
 
+  const compartir = async () => {
+    if (typeof window === "undefined") return;
+    const url = window.location.href;
+    const titulo = seleccion ? `${seleccion.punto[3]} · GTAll6` : "GTAll6";
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: titulo, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setMensaje("Enlace copiado al portapapeles.");
+    } catch {
+      /* el usuario canceló o el navegador no dio permiso de portapapeles */
+    }
+  };
+
   return (
     <div className="mapa-pagina">
       <div className="mapa-layout">
@@ -616,6 +637,11 @@ export default function MapaInterno() {
                 aria-expanded={consulta.trim().length > 1 && resultados.length > 0}
                 aria-controls="lista-resultados"
                 aria-autocomplete="list"
+                aria-activedescendant={
+                  consulta.trim().length > 1 && resultados.length > 0
+                    ? `opcion-${resultados[Math.min(indiceResultado, resultados.length - 1)][0]}`
+                    : undefined
+                }
                 onChange={(e) => {
                   setConsulta(e.target.value);
                   setIndiceResultado(0);
@@ -654,6 +680,7 @@ export default function MapaInterno() {
                       <button
                         type="button"
                         role="option"
+                        id={`opcion-${f[0]}`}
                         aria-selected={i === indiceResultado}
                         className={i === indiceResultado ? "activo" : undefined}
                         onMouseEnter={() => setIndiceResultado(i)}
@@ -697,6 +724,19 @@ export default function MapaInterno() {
                   {punto[6] ? ` · ${punto[6]}` : ""}
                 </p>
                 {punto[5] && <p className="ficha-desc">{punto[5]}</p>}
+                {punto[9] && (
+                  <figure className="ficha-imagen-caja">
+                    <img
+                      className="ficha-imagen"
+                      src={punto[9]}
+                      alt={`Captura de ${punto[3]}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={640}
+                      height={360}
+                    />
+                  </figure>
+                )}
                 <div className="ficha-acciones">
                   <button
                     type="button"
@@ -722,6 +762,9 @@ export default function MapaInterno() {
                     {entrada?.f ? "★ Favorito" : "☆ Favorito"}
                   </button>
                 </div>
+                <button type="button" className="btn btn-pequeno btn-sec" onClick={compartir}>
+                  Compartir enlace
+                </button>
                 <label className="solo-lectores" htmlFor="nota-punto">
                   Nota personal sobre este punto
                 </label>
@@ -731,6 +774,19 @@ export default function MapaInterno() {
                   value={entrada?.n ?? ""}
                   onChange={(e) => setNota(punto[0], e.target.value)}
                 />
+                {punto[10]?.length > 0 && (
+                  <p className="ficha-fuente">
+                    Fuente{punto[10].length > 1 ? "s" : ""} del punto:{" "}
+                    {punto[10].map((u, i) => (
+                      <span key={u}>
+                        {i > 0 ? " · " : ""}
+                        <a href={u} target="_blank" rel="noopener noreferrer">
+                          enlace {i + 1}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                )}
                 <p className="ficha-fuente">
                   Punto {punto[0]} · {punto[7] ? "colaboración comunitaria" : "dato comunitario"} de{" "}
                   <a href="https://gta6.fbritoferreira.com/" target="_blank" rel="noopener noreferrer">
@@ -919,7 +975,7 @@ function contarEncontradosMemo(puntos: Record<string, { e?: boolean; f?: boolean
   return n;
 }
 
-/** Dibuja el mapa base: una sola imagen rasterizada (public/geo/fondo.png) + rótulos. */
+/** Dibuja el mapa base: una sola imagen rasterizada (public/geo/fondo.webp) + rótulos. */
 function dibujarBase(mapa: L.Map, etiquetas: EtiquetaGeo[]) {
   L.imageOverlay("/geo/fondo.webp", [
     [0, 0],

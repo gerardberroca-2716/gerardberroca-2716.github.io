@@ -1,0 +1,12 @@
+SOLO movil: ok=true (VIVI's Vegan Deli & Bakery / Comida, bares y clubes · ?p=cafe-takeout-023) antes=Mostrando 464 puntos clusters=139 · despues=Mostrando 463 puntos (263ms) clusters=138 · tras desmarcar=Mostrando 464 puntos
+SMOKE movil home: OK El mapa de GTA 6 en español, abierto y s
+SMOKE movil mapa: OK 527ms (panel colapsado: Puntos (9305) · 0 encontrados)
+SMOKE movil abrir-asa: OK Contraer
+SMOKE movil buscar: OK 24 resultados
+SMOKE movil ficha: OK Cajero automático · 🛍 Tiendas y servicios
+SMOKE movil marcar: OK ✓ Encontrado
+SMOKE movil recargar-sigue-marcado: OK ✓ Encontrado en 877ms (?p=atm-001)
+SMOKE movil volver-lista: OK 1 de 9305 encontrados0%
+SMOKE movil mi-progreso-teclado: OK {"dentro":{"dentro":true,"el":"BUTTON:Exportar archivo"},"vuelve":"Mi progreso (0 ★)"}
+SMOKE movil exportar-json: OK gtall6-progreso.json app=gtall6 v=1 puntos=["atm-001"] {"e":true}
+consola: {"console":[],"pageerror":[],"http":[],"failed":[]}

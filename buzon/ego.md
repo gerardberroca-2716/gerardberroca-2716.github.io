@@ -1,12 +1,21 @@
-<!-- 20261217-234217 turno de ego (878.5s, HTTP 200) -->
+<!-- 20261218-000606 turno de ego (255.6s, HTTP 200) -->
 
-Veredicto: **RECHAZADO** (informe en `C:/HelixCore/projects/equipo/gta6/verificacion/T09.md`).
+VEREDICTO FINAL: **APROBADO** (informe actualizado: `C:/HelixCore/projects/equipo/gta6/verificacion/T09.md`).
 
-Defectos: **1 BLOQUEANTE, 5 MAYOR, 7 MENOR, 3 NIT.**
+Defectos abiertos: 0 BLOQUEANTE, 0 MAYOR; quedan 1 MENOR (5 warnings lint de refs en cleanup, `MapaInterno.tsx:490-494`) y 2 NIT (comentario `fondo.png` en `MapaInterno.tsx:922`; sin `aria-activedescendant` en el combobox). F1–F6 esperan firma de Duvan.
 
-Los 5 más importantes:
-1. `pnpm test:e2e` (criterio §12.1/12.2) — BLOQUEANTE: 3 corridas dieron 2/10, 8/10 y 7/10 con fallos de infraestructura Playwright (`browserContext.close ENOENT`) y el repo/out cambiando durante la revisión; no certificable hoy.
-2. `src/lib/esquema.ts:29` — MAYOR: regla dura §2 sin cumplir por diseño de datos: no hay `fuente` ni `verificado` por punto (solo confianza comunitaria y fuente global); requiere firma de Duvan.
-3. `public/sw.js:89` — MAYOR: cache-primero para todo lo same-origin no-navigate congela los payloads del router de Next tras un redeploy (VERSION fija "gtall6-v1", sin busting).
-4. `src/components/MapaInterno.tsx:720` — MAYOR: modal "Mi progreso" sin trampa de foco, sin Escape y sin devolver el foco (spec §2 accesibilidad).
-5. `src/components/MapaInterno.tsx:257` — MAYOR: "Activar todas" dispara 51 cargas y `addLayers` de 9.305 marcadores sin límite; el E2E solo verifica el texto del contador, no el rendimiento real (a medir en T08 a 375×812).
+Confirmación 1–14:
+1. E2E — CERRADO: 3 corridas de Arthur 10/10 + mi corrida 10/10 (20.5 s, exit 0).
+2. F1 (fuente por punto) — ANOTADO: `spec/PENDIENTES.md:30`.
+3. F2 (coords no WGS84) — ANOTADO: `spec/PENDIENTES.md:31`.
+4. SW — CERRADO: rama `/_next/` red-primero (`sw.js:91-95`), `/offline/` en shell y fallback, fondo.webp + etiquetas.json en shell.
+5. Modal — CERRADO: foco inicial, Escape, trampa Tab, devolución de foco (`MapaInterno.tsx:500-531`) + refs modal.
+6. Activar todas — CERRADO Y MEDIDO: Promise.all + una sincronización, `visiblesRef`, chunks con chip; mi medición: escritorio 209 ms, móvil 204 ms.
+7. `?p=` inválido — CERRADO: aviso `role="status"` y limpia la URL (`:314-320, 677-681`).
+8. Migración — CERRADO: `migrate` en `progreso.ts:136`.
+9. Teclado buscador — CERRADO: combobox/listbox/option, ↑/↓/Enter/Escape (`:609-671`).
+10. Vista — CERRADO: sale de `etiquetas.json` (`preparar-datos.mjs:129`) y se usa (`:450`).
+11. `/offline/` + iconos 192/512/apple — CERRADO.
+12. Tests leen `indice.json` (`KINDS_CON_DATOS/TOTAL`) con `expect.poll` — CERRADO.
+13. maplibre/idb fuera, refs muertas fuera, `validar-datos.ts` limpio, `servir.mjs` con separador — CERRADO.
+14. pageerror Morty — CERRADO: cleanup con `clearLayers` + `map.remove()` diferido; lo probé con script propio: 3 navegaciones `/mapa/?p=clothing-001 → /guias/` con 0 pageerror y 0 console.error.
