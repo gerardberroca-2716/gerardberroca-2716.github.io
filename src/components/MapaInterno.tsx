@@ -713,6 +713,15 @@ export default function MapaInterno() {
 
         <div className="mapa-lienzo">
           <div ref={contenedorRef} style={{ position: "absolute", inset: 0 }} aria-label="Mapa interactivo de Leonida" />
+          <button
+            type="button"
+            className="mapa-reencuadrar"
+            onClick={() => ajustarVistaRef.current?.()}
+            title="Ver toda Leonida"
+            aria-label="Ver toda Leonida"
+          >
+            ⤢
+          </button>
         </div>
       </div>
 
