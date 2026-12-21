@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/3pnff2gb7kbv5.css","style"]
+:HL["/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"leonida-en-el-mundo-real","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"historia","h":262240,"c":"$Q2"}]]
+0:{"b":"e3df-fe-uV76g4lachi-u","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
